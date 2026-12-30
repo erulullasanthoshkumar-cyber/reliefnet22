@@ -121,6 +121,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
   // Gmail OAuth state (token lives in memory only)
   const [gmailEmail, setGmailEmail] = useState<string | null>(null);
   const [gmailToken, setGmailToken] = useState<string | null>(null);
+  const [gmailAuthError, setGmailAuthError] = useState<string | null>(null);
   const [connectingGmail, setConnectingGmail] = useState(false);
   const [sendingGmail, setSendingGmail] = useState(false);
   const [pendingGmailConfirm, setPendingGmailConfirm] = useState<{
@@ -506,21 +507,62 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
 
   const handleConnectGmail = async () => {
     setConnectingGmail(true);
+    setGmailAuthError(null);
     try {
       const session = await connectGmail();
       setGmailEmail(session.user.email || 'Connected Gmail account');
       setGmailToken(session.accessToken);
       pushToast(`Gmail connected (${session.user.email || 'account ready'}).`, 'success');
     } catch (err) {
-      pushToast(
+      const msg =
         err instanceof Error
           ? err.message
-          : 'Google sign-in was cancelled or blocked. Please allow pop-ups and try again.',
-        'warning'
-      );
+          : 'Google sign-in was cancelled or blocked. Please allow pop-ups and try again.';
+      setGmailAuthError(msg);
+      pushToast(msg, 'warning');
     } finally {
       setConnectingGmail(false);
     }
+  };
+
+  const handleOpenMailApp = async () => {
+    if (!pendingGmailConfirm) return;
+    const { incident: inc, subject, body, statusToUpdate, statusNoteText, markTeamNotified } =
+      pendingGmailConfirm;
+    const recipient = (contact?.email || '25eg105p17@anurag.edu.in').trim();
+    const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    try {
+      if (statusToUpdate) {
+        await api.updateIncidentStatus(
+          inc.id,
+          statusToUpdate,
+          statusNoteText ||
+            `Status updated to ${getWorkflowStatusLabel(statusToUpdate)} and email draft opened for ${recipient}.`
+        );
+      }
+      await api.logAlertNotification(inc.id, {
+        channel: 'copy_fallback',
+        subject,
+        message: body,
+        markTeamNotified,
+      });
+    } catch {
+      // Non-blocking: still open the user's email app with the pre-filled draft
+    }
+
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.click();
+
+    setAlertNotice(
+      `Email draft opened in your default email app addressed to ${recipient}. Please press Send in your email app.`
+    );
+    pushToast(`Opened email draft for ${recipient}`, 'info');
+    setPendingGmailConfirm(null);
+    setGmailAuthError(null);
+    await loadQueue();
+    await loadIncidentDetail(inc.id);
   };
 
   const handleDisconnectGmail = async () => {
@@ -1505,25 +1547,54 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               {!gmailToken && (
                 <div className="p-3 rounded-md bg-orange-50 border border-orange-200 space-y-2.5">
                   <p className="text-[#C2410C] font-medium">
-                    Connect your Gmail account first to send this alert email directly.
+                    Connect your Gmail account to send directly, or open this alert in your email app.
                   </p>
-                  <GoogleSignInButton
-                    onClick={handleConnectGmail}
-                    disabled={connectingGmail}
-                    label={connectingGmail ? 'Connecting…' : 'Sign in with Google'}
-                  />
+                  {gmailAuthError && (
+                    <p className="text-[11px] text-[#9A3412] bg-white/80 border border-orange-200 rounded px-2.5 py-2 leading-relaxed">
+                      {gmailAuthError}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <GoogleSignInButton
+                      onClick={handleConnectGmail}
+                      disabled={connectingGmail}
+                      label={connectingGmail ? 'Connecting…' : 'Sign in with Google'}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleOpenMailApp}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#18181B] bg-white border border-zinc-300 rounded-md hover:bg-zinc-100"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      Open in Email App
+                    </button>
+                  </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
                 <button
                   type="button"
-                  onClick={() => setPendingGmailConfirm(null)}
+                  onClick={() => {
+                    setPendingGmailConfirm(null);
+                    setGmailAuthError(null);
+                  }}
                   disabled={sendingGmail}
                   className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 disabled:opacity-50"
                 >
                   Cancel
                 </button>
+                {gmailToken && (
+                  <button
+                    type="button"
+                    onClick={handleOpenMailApp}
+                    disabled={sendingGmail}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#18181B] bg-white border border-zinc-300 rounded-md hover:bg-zinc-100 disabled:opacity-50"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    Open in Email App
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleConfirmSendGmail}

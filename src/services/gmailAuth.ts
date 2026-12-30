@@ -47,6 +47,31 @@ export function initGmailAuth(
   });
 }
 
+function formatGmailAuthError(err: unknown): string {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code ?? '')
+      : '';
+  switch (code) {
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the Google sign-in pop-up. Please allow pop-ups for this site and try again, or use "Open in Email App".';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return 'Google sign-in was cancelled before finishing. Please try again or use "Open in Email App".';
+    case 'auth/unauthorized-domain':
+      return 'This preview domain is not yet allowed for Google sign-in. You can still send right away using "Open in Email App".';
+    case 'auth/operation-not-allowed':
+      return 'Google sign-in is not enabled yet for this project. You can send right away using "Open in Email App".';
+    case 'auth/account-exists-with-different-credential':
+      return 'An account already exists with a different sign-in method. Try another Google account or use "Open in Email App".';
+    default:
+      if (err instanceof Error && err.message) {
+        return err.message;
+      }
+      return 'Could not connect Gmail. Please try again or use "Open in Email App".';
+  }
+}
+
 export async function connectGmail(): Promise<GmailSession> {
   isSigningIn = true;
   try {
@@ -58,6 +83,8 @@ export async function connectGmail(): Promise<GmailSession> {
     cachedAccessToken = credential.accessToken;
     cachedUser = result.user;
     return { user: result.user, accessToken: cachedAccessToken };
+  } catch (err) {
+    throw new Error(formatGmailAuthError(err));
   } finally {
     isSigningIn = false;
   }
