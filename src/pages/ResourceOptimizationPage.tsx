@@ -95,7 +95,7 @@ export function ResourceOptimizationPage() {
       <DecisionSupportNote />
 
       {/* Strategy Controls */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {STRATEGIES.map((st) => {
             const active = strategy === st.id;
@@ -106,14 +106,14 @@ export function ResourceOptimizationPage() {
                 onClick={() => setStrategy(st.id)}
                 className={`text-left p-4 rounded-md border transition-colors ${
                   active
-                    ? 'bg-[#163B2B] text-white border-[#163B2B]'
-                    : 'bg-[#F1F8F2] text-[#1F2937] border-emerald-950/10 hover:border-[#15803D]'
+                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                    : 'bg-[#F4F4F5] text-[#18181B] border-zinc-950/10 hover:border-[#18181B]'
                 }`}
               >
-                <p className={`text-sm font-semibold ${active ? 'text-[#86EFAC]' : 'text-[#163B2B]'}`}>
+                <p className={`text-sm font-semibold ${active ? 'text-[#D4D4D8]' : 'text-[#0A0A0A]'}`}>
                   {st.label}
                 </p>
-                <p className={`text-xs mt-1 leading-relaxed ${active ? 'text-emerald-100/80' : 'text-slate-600'}`}>
+                <p className={`text-xs mt-1 leading-relaxed ${active ? 'text-zinc-200/80' : 'text-slate-600'}`}>
                   {st.desc}
                 </p>
               </button>
@@ -127,7 +127,7 @@ export function ResourceOptimizationPage() {
               type="button"
               onClick={() => handleGenerate(strategy)}
               disabled={generating}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
             >
               <Sparkles className="w-3.5 h-3.5" />
               {generating ? 'Optimising…' : 'Generate Allocation Plan'}
@@ -144,7 +144,7 @@ export function ResourceOptimizationPage() {
               value={activePlan?.planId || ''}
               onChange={(e) => setActivePlanId(e.target.value)}
               aria-label="Select saved optimisation plan"
-              className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+              className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
             >
               {plans.map((p) => (
                 <option key={p.planId} value={p.planId}>
@@ -157,7 +157,7 @@ export function ResourceOptimizationPage() {
       </div>
 
       {!activePlan ? (
-        <div className="bg-white border border-emerald-950/10 rounded-md p-8">
+        <div className="bg-white border border-zinc-950/10 rounded-md p-8">
           <EmptyState
             title="No optimisation plan generated yet"
             description="Select a strategy above to generate an allocation plan."
@@ -191,9 +191,9 @@ export function ResourceOptimizationPage() {
 
           {/* Shortage vs Availability Chart + Strategy Comparison */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#15803D]" />
+            <div className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md p-5">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-[#18181B]" />
                 Demand vs Available Units by Category
               </h2>
               <div className="h-[240px] mt-4">
@@ -211,19 +211,19 @@ export function ResourceOptimizationPage() {
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     <Bar dataKey="demand" name="Estimated Demand" fill="#F97316" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="available" name="Available Units" fill="#15803D" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="available" name="Available Units" fill="#18181B" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white border border-emerald-950/10 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#163B2B] mb-2">Strategy Comparison</h2>
+            <div className="lg:col-span-5 bg-white border border-zinc-950/10 rounded-md p-5">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-2">Strategy Comparison</h2>
               <p className="text-xs text-slate-500 mb-3">{activePlan.explanation}</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-slate-600">
+                    <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-slate-600">
                       <th className="py-2 px-2.5">Plan</th>
                       <th className="py-2 px-2.5">Strategy</th>
                       <th className="py-2 px-2.5 text-right">Cov.</th>
@@ -235,7 +235,7 @@ export function ResourceOptimizationPage() {
                       <tr
                         key={p.planId}
                         onClick={() => setActivePlanId(p.planId)}
-                        className={`cursor-pointer ${p.planId === activePlan.planId ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}`}
+                        className={`cursor-pointer ${p.planId === activePlan.planId ? 'bg-zinc-100/70' : 'hover:bg-slate-50'}`}
                       >
                         <td className="py-2 px-2.5 font-mono text-[11px]">{p.planId}</td>
                         <td className="py-2 px-2.5 capitalize">{p.strategy.replace('_', ' ')}</td>
@@ -252,9 +252,9 @@ export function ResourceOptimizationPage() {
           </div>
 
           {/* Recommendations Table */}
-          <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-            <div className="px-5 py-4 border-b border-emerald-950/10">
-              <h2 className="text-base font-semibold text-[#163B2B]">
+          <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+            <div className="px-5 py-4 border-b border-zinc-950/10">
+              <h2 className="text-base font-semibold text-[#0A0A0A]">
                 Explainable Allocation Proposals ({activePlan.allocations.length})
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -266,7 +266,7 @@ export function ResourceOptimizationPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-slate-600">
+                  <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-slate-600">
                     <th className="py-2.5 px-4">Incident</th>
                     <th className="py-2.5 px-4">Priority</th>
                     <th className="py-2.5 px-4">Matched Resource</th>
@@ -277,24 +277,24 @@ export function ResourceOptimizationPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {activePlan.allocations.map((a) => (
-                    <tr key={a.id} className="hover:bg-[#F1F8F2]/50">
+                    <tr key={a.id} className="hover:bg-[#F4F4F5]/50">
                       <td className="py-3 px-4 min-w-[180px]">
                         <p className="font-mono text-[11px] text-slate-500">
                           {a.incidentId} · {a.incidentRegion}
                         </p>
-                        <p className="font-medium text-[#1F2937] mt-0.5">{a.incidentTitle}</p>
+                        <p className="font-medium text-[#18181B] mt-0.5">{a.incidentTitle}</p>
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
                         <PriorityLabel priority={a.incidentPriority} />
                       </td>
                       <td className="py-3 px-4 min-w-[170px]">
-                        <p className="font-semibold text-[#163B2B]">{a.resourceName}</p>
+                        <p className="font-semibold text-[#0A0A0A]">{a.resourceName}</p>
                         <p className="text-[11px] text-slate-500">
                           {a.quantityToAllocate} {a.unit} · {a.resourceCategory}
                         </p>
                       </td>
                       <td className="py-3 px-4 font-mono whitespace-nowrap">
-                        <span className="text-[#15803D] font-semibold">{Math.round(a.objectiveScore * 100)}%</span>
+                        <span className="text-[#18181B] font-semibold">{Math.round(a.objectiveScore * 100)}%</span>
                         <span className="text-slate-400"> · </span>
                         <span className="text-slate-600">
                           {a.distanceKm !== null ? `${a.distanceKm} km` : 'No GPS'}
@@ -307,7 +307,7 @@ export function ResourceOptimizationPage() {
                         {a.status !== 'Proposed' ? (
                           <span
                             className={`font-semibold ${
-                              a.status === 'Approved' ? 'text-[#15803D]' : 'text-slate-500'
+                              a.status === 'Approved' ? 'text-[#18181B]' : 'text-slate-500'
                             }`}
                           >
                             {a.status}
@@ -318,7 +318,7 @@ export function ResourceOptimizationPage() {
                               type="button"
                               disabled={decidingId === a.id}
                               onClick={() => handleDecision(a.id, 'Approved')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#15803D] text-white rounded hover:bg-[#166534] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#18181B] text-white rounded hover:bg-[#27272A] disabled:opacity-50"
                             >
                               <Check className="w-3 h-3" />
                               Approve

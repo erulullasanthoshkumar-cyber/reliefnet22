@@ -139,11 +139,11 @@ export function MissionControlPage() {
       />
 
       {/* Responder Profile & Consent Bar */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <UserCircle className="w-10 h-10 text-[#15803D]" />
+          <UserCircle className="w-10 h-10 text-[#18181B]" />
           <div>
-            <p className="text-sm font-semibold text-[#163B2B]">{user.name}</p>
+            <p className="text-sm font-semibold text-[#0A0A0A]">{user.name}</p>
             <p className="text-xs text-slate-500">
               {user.organization} · {user.region}
             </p>
@@ -152,7 +152,7 @@ export function MissionControlPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-[#15803D]" />
+            <ShieldCheck className="w-4 h-4 text-[#18181B]" />
             Tracking Mode: <strong>Simulated Demo</strong>
           </span>
           <button
@@ -160,7 +160,7 @@ export function MissionControlPage() {
             onClick={handleToggleConsent}
             className={`px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors ${
               myTracking?.consentGiven
-                ? 'bg-[#15803D] text-white border-[#15803D]'
+                ? 'bg-[#18181B] text-white border-[#18181B]'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
             }`}
           >
@@ -172,10 +172,10 @@ export function MissionControlPage() {
       {/* Main Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Mission Queue */}
-        <div className="lg:col-span-4 bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-          <div className="px-4 py-3 border-b border-emerald-950/10 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-1.5">
-              <Compass className="w-4 h-4 text-[#15803D]" />
+        <div className="lg:col-span-4 bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+          <div className="px-4 py-3 border-b border-zinc-950/10 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-1.5">
+              <Compass className="w-4 h-4 text-[#18181B]" />
               Missions ({missions.length})
             </h2>
           </div>
@@ -190,14 +190,14 @@ export function MissionControlPage() {
                   type="button"
                   onClick={() => setSelectedMissionId(m.id)}
                   className={`w-full p-4 text-left transition-colors ${
-                    active ? 'bg-emerald-50' : 'hover:bg-[#F1F8F2]/60'
+                    active ? 'bg-zinc-100' : 'hover:bg-[#F4F4F5]/60'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="font-mono text-slate-500">{m.id}</span>
                     <PriorityLabel priority={m.priorityRecommendation} />
                   </div>
-                  <p className="text-sm font-semibold text-[#1F2937] mt-1 line-clamp-1">{m.title}</p>
+                  <p className="text-sm font-semibold text-[#18181B] mt-1 line-clamp-1">{m.title}</p>
                   <div className="mt-1.5 flex items-center justify-between text-[11px]">
                     <span className="text-slate-500 truncate">{m.region}</span>
                     <span className={`inline-flex items-center gap-1 font-medium ${meta.textColor}`}>
@@ -215,14 +215,14 @@ export function MissionControlPage() {
         <div className="lg:col-span-8 space-y-6">
           {selectedMission ? (
             <>
-              <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+              <div className="bg-white border border-zinc-950/10 rounded-md p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="font-mono text-xs text-slate-500">
                       {selectedMission.id} · {selectedMission.state || 'Telangana'} ·{' '}
                       {selectedMission.category}
                     </p>
-                    <h2 className="text-lg font-semibold text-[#163B2B] mt-0.5">
+                    <h2 className="text-lg font-semibold text-[#0A0A0A] mt-0.5">
                       {selectedMission.title}
                     </h2>
                     <p className="text-sm text-slate-600 mt-1">{selectedMission.description}</p>
@@ -232,7 +232,7 @@ export function MissionControlPage() {
 
                 {/* 6-Stage Mission Status Progression */}
                 <div className="mt-5 pt-4 border-t border-slate-100">
-                  <p className="text-xs font-semibold text-[#163B2B] mb-3">
+                  <p className="text-xs font-semibold text-[#0A0A0A] mb-3">
                     Mission Progress Stage
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -246,8 +246,8 @@ export function MissionControlPage() {
                           onClick={() => handleStatusChange(stage)}
                           className={`px-2 py-2 text-[11px] font-semibold rounded-md border transition-colors ${
                             current
-                              ? 'bg-[#15803D] text-white border-[#15803D]'
-                              : 'bg-[#F1F8F2] text-slate-700 border-emerald-950/10 hover:border-[#15803D]'
+                              ? 'bg-[#18181B] text-white border-[#18181B]'
+                              : 'bg-[#F4F4F5] text-slate-700 border-zinc-950/10 hover:border-[#18181B]'
                           }`}
                         >
                           {stage}
@@ -260,17 +260,17 @@ export function MissionControlPage() {
                     value={noteInput}
                     onChange={(e) => setNoteInput(e.target.value)}
                     placeholder="Optional handoff note attached to next status update…"
-                    className="mt-3 w-full text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+                    className="mt-3 w-full text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
                   />
                 </div>
               </div>
 
               {/* Map + Live Messaging Split */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-                  <div className="px-4 py-3 border-b border-emerald-950/10 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#163B2B] inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
+                <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+                  <div className="px-4 py-3 border-b border-zinc-950/10 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#0A0A0A] inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#18181B]" />
                       Mission Location & Simulated Team Position
                     </span>
                   </div>
@@ -287,10 +287,10 @@ export function MissionControlPage() {
                   />
                 </div>
 
-                <div className="bg-white border border-emerald-950/10 rounded-md flex flex-col h-[304px]">
-                  <div className="px-4 py-3 border-b border-emerald-950/10 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#163B2B] inline-flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-[#15803D]" />
+                <div className="bg-white border border-zinc-950/10 rounded-md flex flex-col h-[304px]">
+                  <div className="px-4 py-3 border-b border-zinc-950/10 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#0A0A0A] inline-flex items-center gap-1.5">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#18181B]" />
                       Live Coordinator Channel
                     </span>
                     <span className="font-mono text-[10px] text-slate-400">WebSocket</span>
@@ -304,8 +304,8 @@ export function MissionControlPage() {
                           key={m.id}
                           className={`rounded-md px-3 py-2 text-xs ${
                             m.senderId === user.id
-                              ? 'bg-[#163B2B] text-white ml-6'
-                              : 'bg-[#F1F8F2] text-[#1F2937] mr-6 border border-emerald-950/10'
+                              ? 'bg-[#0A0A0A] text-white ml-6'
+                              : 'bg-[#F4F4F5] text-[#18181B] mr-6 border border-zinc-950/10'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 text-[10px] opacity-75">
@@ -317,18 +317,18 @@ export function MissionControlPage() {
                       ))
                     )}
                   </div>
-                  <form onSubmit={handleSendMessage} className="p-2.5 border-t border-emerald-950/10 flex gap-2">
+                  <form onSubmit={handleSendMessage} className="p-2.5 border-t border-zinc-950/10 flex gap-2">
                     <input
                       type="text"
                       value={msgInput}
                       onChange={(e) => setMsgInput(e.target.value)}
                       placeholder="Send field update…"
-                      className="flex-1 text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+                      className="flex-1 text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
                     />
                     <button
                       type="submit"
                       disabled={!msgInput.trim()}
-                      className="px-3 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-50"
+                      className="px-3 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-50"
                       aria-label="Send message"
                     >
                       <Send className="w-3.5 h-3.5" />
@@ -338,7 +338,7 @@ export function MissionControlPage() {
               </div>
             </>
           ) : (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-6 text-sm text-slate-500">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-6 text-sm text-slate-500">
               No active missions available yet.
             </div>
           )}

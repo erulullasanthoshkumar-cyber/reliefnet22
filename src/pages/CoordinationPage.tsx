@@ -207,7 +207,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
           type="button"
           onClick={() => setTab('incidents')}
           className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors ${
-            tab === 'incidents' ? 'bg-white text-[#101B2D] shadow-sm' : 'text-slate-600 hover:text-[#101B2D]'
+            tab === 'incidents' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
           }`}
         >
           Incidents ({incidents.length})
@@ -217,7 +217,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
             type="button"
             onClick={() => setTab('duplicates')}
             className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors ${
-              tab === 'duplicates' ? 'bg-white text-[#101B2D] shadow-sm' : 'text-slate-600 hover:text-[#101B2D]'
+              tab === 'duplicates' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
             }`}
           >
             Duplicate Review ({pendingDupesCount} pending)
@@ -227,7 +227,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
           type="button"
           onClick={() => setTab('intelligence')}
           className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors ${
-            tab === 'intelligence' ? 'bg-white text-[#163B2B] shadow-sm' : 'text-slate-600 hover:text-[#163B2B]'
+            tab === 'intelligence' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
           }`}
         >
           Clusters &amp; Conflicts ({clusters.length + conflicts.length})
@@ -236,7 +236,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
           type="button"
           onClick={() => setTab('assignments')}
           className={`px-4 py-1.5 text-xs font-semibold rounded transition-colors ${
-            tab === 'assignments' ? 'bg-white text-[#163B2B] shadow-sm' : 'text-slate-600 hover:text-[#163B2B]'
+            tab === 'assignments' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
           }`}
         >
           Assignments ({assignments.length})
@@ -291,7 +291,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F5F7FA] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                  <tr className="bg-[#F4F4F5] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-4">ID</th>
                     <th className="py-2.5 px-4">Category & Summary</th>
                     <th className="py-2.5 px-4">Location</th>
@@ -304,10 +304,10 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs">
                   {filteredIncidents.map((inc) => (
-                    <tr key={inc.id} className="hover:bg-[#F5F7FA]/80">
+                    <tr key={inc.id} className="hover:bg-[#F4F4F5]/80">
                       <td className="py-3 px-4 font-mono text-slate-600 whitespace-nowrap">{inc.id}</td>
                       <td className="py-3 px-4 min-w-[220px]">
-                        <p className="font-semibold text-[#101B2D] text-sm line-clamp-1">{inc.title}</p>
+                        <p className="font-semibold text-[#0A0A0A] text-sm line-clamp-1">{inc.title}</p>
                         <p className="text-slate-500 mt-0.5">{inc.category} · {formatRelativeTime(inc.createdAt)}</p>
                       </td>
                       <td className="py-3 px-4 text-slate-600 max-w-[170px] truncate">
@@ -329,7 +329,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                         <button
                           type="button"
                           onClick={() => openIncident(inc.id)}
-                          className="font-semibold text-[#172B4D] hover:text-[#3B82F6]"
+                          className="font-semibold text-[#18181B] hover:text-[#3B82F6]"
                         >
                           Open
                         </button>
@@ -357,7 +357,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <GitMerge className="w-4 h-4 text-[#F59E0B]" />
-                    <span className="text-sm font-semibold text-[#101B2D]">
+                    <span className="text-sm font-semibold text-[#0A0A0A]">
                       {dup.incidentId} &amp; {dup.potentialDuplicateId}
                     </span>
                     <span className="text-xs font-mono text-[#B45309] tabular-nums">
@@ -372,11 +372,11 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   {[dup.primaryIncident, dup.matchedIncident].map((item, idx) =>
                     item ? (
-                      <div key={item.id} className="p-3.5 bg-[#F5F7FA] border border-slate-200 rounded-md">
+                      <div key={item.id} className="p-3.5 bg-[#F4F4F5] border border-slate-200 rounded-md">
                         <p className="font-mono text-slate-500">
                           Report {idx + 1}: {item.id} · {formatRelativeTime(item.createdAt)}
                         </p>
-                        <p className="font-semibold text-[#101B2D] text-sm mt-1">{item.title}</p>
+                        <p className="font-semibold text-[#0A0A0A] text-sm mt-1">{item.title}</p>
                         <p className="text-slate-600 mt-1 leading-relaxed">{item.description}</p>
                         <p className="text-slate-500 mt-2">
                           Location: {item.locationText || 'Not specified'}
@@ -421,17 +421,17 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
       {tab === 'intelligence' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#163B2B]">Regional Incident Clusters ({clusters.length})</h2>
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">Regional Incident Clusters ({clusters.length})</h2>
             {clusters.length === 0 ? (
               <EmptyState title="No multi-incident clusters formed" description="Clusters form when two or more reports share a region." />
             ) : (
               clusters.map((cl) => (
-                <div key={cl.clusterId} className="bg-white border border-emerald-950/10 rounded-md p-4">
+                <div key={cl.clusterId} className="bg-white border border-zinc-950/10 rounded-md p-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-slate-500">{cl.clusterId} · {cl.state}</span>
-                    <span className="font-mono font-semibold text-[#15803D]">{cl.count} reports</span>
+                    <span className="font-mono font-semibold text-[#18181B]">{cl.count} reports</span>
                   </div>
-                  <p className="text-sm font-semibold text-[#163B2B] mt-1">{cl.label}</p>
+                  <p className="text-sm font-semibold text-[#0A0A0A] mt-1">{cl.label}</p>
                   <p className="text-xs text-slate-600 mt-1">
                     Dominant category: <strong>{cl.dominantCategory}</strong> · Critical: <span className="font-mono">{cl.criticalCount}</span>
                   </p>
@@ -444,7 +444,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <h2 className="text-sm font-semibold text-[#163B2B]">Conflicting Report Flags ({conflicts.length})</h2>
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">Conflicting Report Flags ({conflicts.length})</h2>
             {conflicts.length === 0 ? (
               <EmptyState title="No conflicting reports detected" description="Severity, count, and category conflicts appear here for review." />
             ) : (
@@ -454,7 +454,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                     <span className="font-semibold text-[#C2410C]">{cf.conflictType}</span>
                     <span className="text-slate-500">{cf.reviewStatus}</span>
                   </div>
-                  <p className="text-sm font-semibold text-[#1F2937] mt-1">{cf.summary}</p>
+                  <p className="text-sm font-semibold text-[#18181B] mt-1">{cf.summary}</p>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">{cf.details}</p>
                   <p className="text-[11px] font-mono text-slate-500 mt-2">
                     Pairs: {cf.incidentAId} ↔ {cf.incidentBId}
@@ -477,7 +477,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F5F7FA] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                  <tr className="bg-[#F4F4F5] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-4">ID</th>
                     <th className="py-2.5 px-4">Incident</th>
                     <th className="py-2.5 px-4">Resource Allocated</th>
@@ -489,19 +489,19 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {assignments.map((a) => (
-                    <tr key={a.id} className="hover:bg-[#F5F7FA]/70">
+                    <tr key={a.id} className="hover:bg-[#F4F4F5]/70">
                       <td className="py-3 px-4 font-mono text-slate-600">{a.id}</td>
                       <td className="py-3 px-4">
                         <p className="font-mono text-slate-500">{a.incidentId}</p>
-                        <p className="font-medium text-[#101B2D] line-clamp-1">{a.incidentTitle}</p>
+                        <p className="font-medium text-[#0A0A0A] line-clamp-1">{a.incidentTitle}</p>
                       </td>
                       <td className="py-3 px-4">
-                        <p className="font-medium text-[#101B2D]">{a.resourceName}</p>
+                        <p className="font-medium text-[#0A0A0A]">{a.resourceName}</p>
                         <p className="text-slate-500">{a.resourceCategory}</p>
                       </td>
                       <td className="py-3 px-4 font-mono tabular-nums">{a.quantityAllocated}</td>
                       <td className="py-3 px-4 text-slate-600">{a.assignedByName}</td>
-                      <td className="py-3 px-4 font-medium text-[#172B4D]">{a.assignmentStatus}</td>
+                      <td className="py-3 px-4 font-medium text-[#18181B]">{a.assignmentStatus}</td>
                       <td className="py-3 px-4 text-slate-500 whitespace-nowrap">{formatDateTime(a.createdAt)}</td>
                     </tr>
                   ))}
@@ -593,7 +593,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                     <button
                       type="button"
                       onClick={handleStatusUpdate}
-                      className="px-3 py-2 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D]"
+                      className="px-3 py-2 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B]"
                     >
                       Update Status
                     </button>
@@ -604,7 +604,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
 
             {/* Smart Resource Recommendations */}
             <div className="border-t border-slate-200 pt-4">
-              <h3 className="text-xs font-semibold text-[#101B2D] flex items-center gap-1.5 mb-3">
+              <h3 className="text-xs font-semibold text-[#0A0A0A] flex items-center gap-1.5 mb-3">
                 <Truck className="w-4 h-4 text-[#3B82F6]" />
                 Smart Resource Matching Recommendations
               </h3>
@@ -612,10 +612,10 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                 {recommendations.slice(0, 4).map((rec) => (
                   <div
                     key={rec.resource.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#F5F7FA] border border-slate-200 rounded-md"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#F4F4F5] border border-slate-200 rounded-md"
                   >
                     <div className="text-xs">
-                      <p className="font-semibold text-[#101B2D]">
+                      <p className="font-semibold text-[#0A0A0A]">
                         {rec.resource.name}{' '}
                         <span className="font-mono font-normal text-slate-500">
                           · {rec.matchScore}% match
@@ -627,7 +627,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                       <button
                         type="button"
                         onClick={() => handleAssignResource(rec)}
-                        className="px-3 py-1.5 text-xs font-semibold text-white bg-[#172B4D] rounded-md hover:bg-[#101B2D] whitespace-nowrap shrink-0"
+                        className="px-3 py-1.5 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#0A0A0A] whitespace-nowrap shrink-0"
                       >
                         Confirm Assignment
                       </button>
@@ -639,7 +639,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
 
             {/* Incident History Timeline */}
             <div className="border-t border-slate-200 pt-4">
-              <h3 className="text-xs font-semibold text-[#101B2D] mb-3">Status &amp; Verification History</h3>
+              <h3 className="text-xs font-semibold text-[#0A0A0A] mb-3">Status &amp; Verification History</h3>
               <div className="space-y-3">
                 {detail.history.length === 0 ? (
                   <p className="text-xs text-slate-500">No history events recorded yet.</p>
@@ -648,7 +648,7 @@ export function CoordinationPage({ initialIncidentId }: CoordinationPageProps) {
                     <div key={h.id} className="flex items-start gap-2.5 text-xs">
                       <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-[#101B2D] font-medium">
+                        <p className="text-[#0A0A0A] font-medium">
                           {h.previousStatus} → {h.newStatus}{' '}
                           <span className="font-normal text-slate-500">
                             · {h.updatedByName} · {formatDateTime(h.timestamp)}

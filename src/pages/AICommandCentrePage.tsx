@@ -117,7 +117,7 @@ export function AICommandCentrePage() {
             type="button"
             onClick={loadData}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh Briefing
@@ -155,18 +155,18 @@ export function AICommandCentrePage() {
           </div>
 
           {/* Executive Briefing Banner */}
-          <div className="bg-[#163B2B] text-white rounded-md p-6">
+          <div className="bg-[#0A0A0A] text-white rounded-md p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#86EFAC]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#D4D4D8]">
                 <BrainCircuit className="w-4 h-4" />
                 AI-Generated Situation Summary
               </div>
-              <span className="text-[11px] font-mono text-emerald-100/75">
+              <span className="text-[11px] font-mono text-zinc-200/75">
                 {summary.mode === 'gemini_live' ? 'GEMINI LIVE' : 'GROUNDED LOCAL ENGINE'} · Updated{' '}
                 {formatDateTime(summary.generatedAt)}
               </span>
             </div>
-            <p className="text-sm sm:text-base text-emerald-50 leading-relaxed max-w-4xl">
+            <p className="text-sm sm:text-base text-zinc-100 leading-relaxed max-w-4xl">
               {summary.executiveSummary}
             </p>
           </div>
@@ -177,8 +177,8 @@ export function AICommandCentrePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 space-y-6">
           {/* Category Distribution */}
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B]">Incident Category Distribution</h2>
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">Incident Category Distribution</h2>
             <p className="text-xs text-slate-500 mt-0.5">Live counts across current application records</p>
             <div className="h-[220px] mt-4">
               <ResponsiveContainer width="100%" height="100%">
@@ -195,7 +195,7 @@ export function AICommandCentrePage() {
                   <Tooltip />
                   <Bar dataKey="count" radius={[0, 4, 4, 0]}>
                     {(analytics?.byCategory || []).map((entry, idx) => (
-                      <Cell key={entry.category} fill={idx === 0 ? '#163B2B' : idx === 1 ? '#15803D' : '#22C55E'} />
+                      <Cell key={entry.category} fill={idx === 0 ? '#0A0A0A' : idx === 1 ? '#18181B' : '#22C55E'} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -204,8 +204,8 @@ export function AICommandCentrePage() {
           </div>
 
           {/* Resource Shortages */}
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#F97316]" />
               Resource Shortages
             </h2>
@@ -216,7 +216,7 @@ export function AICommandCentrePage() {
                 (summary?.shortages || []).map((s) => (
                   <div key={s.category} className="py-2.5 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#1F2937]">{s.category}</p>
+                      <p className="text-xs font-semibold text-[#18181B]">{s.category}</p>
                       <p className="text-[11px] text-slate-500 truncate">
                         Demand: <span className="font-mono">{s.demandUnits}</span> · Available:{' '}
                         <span className="font-mono">{s.availableUnits}</span>
@@ -229,7 +229,7 @@ export function AICommandCentrePage() {
                           ? 'text-[#B91C1C]'
                           : s.severity === 'WARNING'
                             ? 'text-[#C2410C]'
-                            : 'text-[#15803D]'
+                            : 'text-[#18181B]'
                       }`}
                     >
                       {s.deficitUnits > 0 ? `-${s.deficitUnits} short` : 'Nominal'}
@@ -242,8 +242,8 @@ export function AICommandCentrePage() {
 
           {/* Emerging Patterns & Recommended Actions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-              <h2 className="text-xs font-semibold text-[#163B2B] flex items-center gap-1.5 mb-3">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+              <h2 className="text-xs font-semibold text-[#0A0A0A] flex items-center gap-1.5 mb-3">
                 <ShieldAlert className="w-4 h-4 text-[#EAB308]" />
                 Emerging Patterns
               </h2>
@@ -256,15 +256,15 @@ export function AICommandCentrePage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-              <h2 className="text-xs font-semibold text-[#163B2B] flex items-center gap-1.5 mb-3">
-                <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
+            <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+              <h2 className="text-xs font-semibold text-[#0A0A0A] flex items-center gap-1.5 mb-3">
+                <CheckCircle2 className="w-4 h-4 text-[#18181B]" />
                 Recommended Actions
               </h2>
               <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
                 {(summary?.recommendedActions || []).map((act, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-[#15803D] rounded-sm mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 bg-[#18181B] rounded-sm mt-1.5 shrink-0" />
                     <span>{act}</span>
                   </li>
                 ))}
@@ -274,9 +274,9 @@ export function AICommandCentrePage() {
         </div>
 
         {/* Right: Conversational Grounded Q&A */}
-        <div className="lg:col-span-6 bg-white border border-emerald-950/10 rounded-md flex flex-col min-h-[540px]">
-          <div className="px-5 py-4 border-b border-emerald-950/10">
-            <h2 className="text-sm font-semibold text-[#163B2B]">
+        <div className="lg:col-span-6 bg-white border border-zinc-950/10 rounded-md flex flex-col min-h-[540px]">
+          <div className="px-5 py-4 border-b border-zinc-950/10">
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">
               Conversational Intelligence Console
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -284,14 +284,14 @@ export function AICommandCentrePage() {
             </p>
           </div>
 
-          <div className="px-5 py-3 bg-[#F1F8F2] border-b border-emerald-950/10 flex flex-wrap gap-2">
+          <div className="px-5 py-3 bg-[#F4F4F5] border-b border-zinc-950/10 flex flex-wrap gap-2">
             {SUGGESTED_QUESTIONS.map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => submitQuestion(q)}
                 disabled={asking}
-                className="text-[11px] font-medium text-[#166534] bg-white border border-emerald-950/15 hover:border-[#15803D] px-2.5 py-1.5 rounded-md transition-colors text-left"
+                className="text-[11px] font-medium text-[#27272A] bg-white border border-zinc-950/15 hover:border-[#18181B] px-2.5 py-1.5 rounded-md transition-colors text-left"
               >
                 {q}
               </button>
@@ -307,15 +307,15 @@ export function AICommandCentrePage() {
                 <div
                   className={`max-w-[88%] rounded-md px-4 py-3 text-sm leading-relaxed ${
                     entry.role === 'user'
-                      ? 'bg-[#163B2B] text-white'
-                      : 'bg-[#F1F8F2] text-[#1F2937] border border-emerald-950/10'
+                      ? 'bg-[#0A0A0A] text-white'
+                      : 'bg-[#F4F4F5] text-[#18181B] border border-zinc-950/10'
                   }`}
                 >
                   <p className="whitespace-pre-line">{entry.text}</p>
                   {entry.reply && (
-                    <div className="mt-3 pt-2.5 border-t border-emerald-950/10 space-y-1.5">
+                    <div className="mt-3 pt-2.5 border-t border-zinc-950/10 space-y-1.5">
                       {entry.reply.groundedFacts.length > 0 && (
-                        <div className="text-[11px] text-[#166534] space-y-1">
+                        <div className="text-[11px] text-[#27272A] space-y-1">
                           <p className="font-semibold">Grounded data points:</p>
                           {entry.reply.groundedFacts.map((fact, idx) => (
                             <p key={idx} className="font-mono text-[10px]">
@@ -345,19 +345,19 @@ export function AICommandCentrePage() {
               e.preventDefault();
               void submitQuestion(question);
             }}
-            className="p-4 border-t border-emerald-950/10 flex items-center gap-2"
+            className="p-4 border-t border-zinc-950/10 flex items-center gap-2"
           >
             <input
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask about pending medical requests, shortages, or verified regions…"
-              className="flex-1 text-sm bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3.5 py-2.5 text-[#1F2937] focus:outline-none focus:border-[#15803D]"
+              className="flex-1 text-sm bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3.5 py-2.5 text-[#18181B] focus:outline-none focus:border-[#18181B]"
             />
             <button
               type="submit"
               disabled={asking || !question.trim()}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
               Ask

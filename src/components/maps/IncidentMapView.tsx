@@ -164,7 +164,7 @@ export function IncidentMapView({
         const label =
           center.type === 'Emergency Hospital' ? 'H' : center.type === 'Command Post' ? 'C' : center.type === 'Supply Depot' ? 'S' : 'R';
         const marker = L.marker([center.latitude, center.longitude], {
-          icon: makeMarkerIcon('#101B2D', 'square', label),
+          icon: makeMarkerIcon('#0A0A0A', 'square', label),
         }).addTo(group);
         marker.bindTooltip(`${center.name} (${center.type})`);
         marker.on('click', () => onSelectCenter?.(center));

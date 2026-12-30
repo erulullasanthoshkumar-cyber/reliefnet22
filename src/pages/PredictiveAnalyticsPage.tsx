@@ -51,7 +51,7 @@ export function PredictiveAnalyticsPage() {
         title="Predictive Analytics"
         subtitle="Historical observations with 24, 48, and 72-hour projections."
         action={
-          <div className="inline-flex rounded-md border border-emerald-950/15 bg-white p-1">
+          <div className="inline-flex rounded-md border border-zinc-950/15 bg-white p-1">
             {([24, 48, 72] as const).map((h) => (
               <button
                 key={h}
@@ -59,8 +59,8 @@ export function PredictiveAnalyticsPage() {
                 onClick={() => setHorizon(h)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors ${
                   horizon === h
-                    ? 'bg-[#15803D] text-white'
-                    : 'text-slate-600 hover:text-[#163B2B]'
+                    ? 'bg-[#18181B] text-white'
+                    : 'text-slate-600 hover:text-[#0A0A0A]'
                 }`}
               >
                 {h}h Horizon
@@ -84,11 +84,11 @@ export function PredictiveAnalyticsPage() {
       </div>
 
       {/* Main Historical vs Projected Chart */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-base font-semibold text-[#163B2B] flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#15803D]" />
+            <h2 className="text-base font-semibold text-[#0A0A0A] flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#18181B]" />
               Historical vs Projected Incident Trend ({horizon}h)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -98,7 +98,7 @@ export function PredictiveAnalyticsPage() {
         </div>
         <div className="h-[320px]">
           {loading ? (
-            <div className="h-full bg-emerald-50 rounded animate-pulse" />
+            <div className="h-full bg-zinc-100 rounded animate-pulse" />
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data?.series || []} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
@@ -119,7 +119,7 @@ export function PredictiveAnalyticsPage() {
                   type="monotone"
                   dataKey="historicalIncidents"
                   name="Historical Observations"
-                  stroke="#15803D"
+                  stroke="#18181B"
                   strokeWidth={2.5}
                   dot={{ r: 3 }}
                   connectNulls={false}
@@ -142,15 +142,15 @@ export function PredictiveAnalyticsPage() {
 
       {/* Regional Risk & Projected Shortages */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-          <div className="px-5 py-4 border-b border-emerald-950/10">
-            <h2 className="text-sm font-semibold text-[#163B2B]">Regional Risk Projection</h2>
+        <div className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+          <div className="px-5 py-4 border-b border-zinc-950/10">
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">Regional Risk Projection</h2>
             <p className="text-xs text-slate-500">Comparing observed volume against {horizon}h uncertainty range</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-slate-600">
+                <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-slate-600">
                   <th className="py-2.5 px-4">Region</th>
                   <th className="py-2.5 px-4">State</th>
                   <th className="py-2.5 px-4 text-right">Observed</th>
@@ -161,7 +161,7 @@ export function PredictiveAnalyticsPage() {
               <tbody className="divide-y divide-slate-100">
                 {(data?.regionalRisk || []).map((row) => (
                   <tr key={`${row.state}-${row.region}`}>
-                    <td className="py-2.5 px-4 font-medium text-[#1F2937]">{row.region}</td>
+                    <td className="py-2.5 px-4 font-medium text-[#18181B]">{row.region}</td>
                     <td className="py-2.5 px-4 text-slate-600">{row.state}</td>
                     <td className="py-2.5 px-4 text-right font-mono">{row.historicalCount}</td>
                     <td className="py-2.5 px-4 text-right font-mono font-semibold text-[#C2410C]">
@@ -177,15 +177,15 @@ export function PredictiveAnalyticsPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-white border border-emerald-950/10 rounded-md p-5">
-          <h2 className="text-sm font-semibold text-[#163B2B] mb-3">
+        <div className="lg:col-span-5 bg-white border border-zinc-950/10 rounded-md p-5">
+          <h2 className="text-sm font-semibold text-[#0A0A0A] mb-3">
             Projected Resource Shortages ({horizon}h)
           </h2>
           <div className="divide-y divide-slate-100 text-xs">
             {(data?.shortageProjections || []).map((s) => (
               <div key={s.category} className="py-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-semibold text-[#1F2937]">{s.category}</p>
+                  <p className="font-semibold text-[#18181B]">{s.category}</p>
                   <p className="text-[11px] text-slate-500">
                     Demand: {s.demandUnits} · Available: {s.availableUnits}
                   </p>
@@ -196,7 +196,7 @@ export function PredictiveAnalyticsPage() {
                       ? 'text-[#B91C1C]'
                       : s.severity === 'WARNING'
                         ? 'text-[#C2410C]'
-                        : 'text-[#15803D]'
+                        : 'text-[#18181B]'
                   }`}
                 >
                   {s.deficitUnits > 0 ? `-${s.deficitUnits}` : 'OK'}

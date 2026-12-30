@@ -366,7 +366,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           {toasts.map((t) => {
             const accent =
               t.tone === 'success'
-                ? 'bg-[#86EFAC]'
+                ? 'bg-[#D4D4D8]'
                 : t.tone === 'error'
                   ? 'bg-[#EF4444]'
                   : t.tone === 'warning'
@@ -375,7 +375,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             return (
               <div
                 key={t.id}
-                className="pointer-events-auto flex items-center gap-3 bg-[#163B2B] text-white px-4 py-3 rounded-md shadow-lg border border-white/15 text-sm"
+                className="pointer-events-auto flex items-center gap-3 bg-[#0A0A0A] text-white px-4 py-3 rounded-md shadow-lg border border-white/15 text-sm"
               >
                 <span className={`w-2 h-2 rounded-sm shrink-0 ${accent}`} aria-hidden="true" />
                 <span className="leading-snug">{t.title}</span>

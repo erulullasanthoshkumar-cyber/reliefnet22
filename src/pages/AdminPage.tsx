@@ -79,7 +79,7 @@ export function AdminPage() {
     return (
       <div className="bg-white border border-slate-200 rounded-md p-8 text-center">
         <Shield className="w-8 h-8 text-slate-400 mx-auto" />
-        <h2 className="text-base font-semibold text-[#101B2D] mt-3">Administrator access required</h2>
+        <h2 className="text-base font-semibold text-[#0A0A0A] mt-3">Administrator access required</h2>
         <p className="text-sm text-slate-500 mt-1">
           Sign in with an Administrator account to manage users, configuration, alerts, and audit logs.
         </p>
@@ -203,7 +203,7 @@ export function AdminPage() {
         subtitle="Approvals, rescue coordinator contact, users, and audit logs."
       />
 
-      <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-emerald-950/10 rounded-md">
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-zinc-950/10 rounded-md">
         {(
           [
             { id: 'pending', label: `Pending Requests (${pendingRequests.length})` },
@@ -219,7 +219,7 @@ export function AdminPage() {
             type="button"
             onClick={() => setTab(item.id)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors ${
-              tab === item.id ? 'bg-white text-[#163B2B] shadow-sm' : 'text-slate-600 hover:text-[#163B2B]'
+              tab === item.id ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
             }`}
           >
             {item.label}
@@ -231,7 +231,7 @@ export function AdminPage() {
         <div className="space-y-4">
           <DecisionSupportNote text="Approved requests enter the responder queue. Rejected requests require a reason." />
           {pendingRequests.length === 0 ? (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-6">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-6">
               <EmptyState
                 title="No pending emergency requests"
                 description="All submitted requests have been reviewed."
@@ -242,24 +242,24 @@ export function AdminPage() {
               {pendingRequests.map((inc) => (
                 <div
                   key={inc.id}
-                  className="bg-white border border-emerald-950/15 rounded-md p-5 space-y-4"
+                  className="bg-white border border-zinc-950/15 rounded-md p-5 space-y-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#163B2B]">{inc.id}</span>
+                        <span className="font-mono text-xs font-bold text-[#0A0A0A]">{inc.id}</span>
                         <PriorityLabel priority={inc.priorityRecommendation} />
                         <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-[#A16207]">
                           {inc.verificationStatus === 'Flagged' ? 'Flagged (Check Duplicate)' : 'Pending Admin Review'}
                         </span>
                       </div>
-                      <h3 className="text-base font-bold text-[#163B2B] mt-1">{inc.title}</h3>
+                      <h3 className="text-base font-bold text-[#0A0A0A] mt-1">{inc.title}</h3>
                       <p className="text-xs text-slate-500 mt-0.5">
                         Reported by <strong>{inc.reporterName}</strong>
                         {inc.reporterPhone ? ` (${inc.reporterPhone})` : ''} · {formatDateTime(inc.createdAt)}
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-[#166534] bg-[#F1F8F2] border border-emerald-950/10 px-2.5 py-1 rounded">
+                    <span className="text-xs font-semibold text-[#27272A] bg-[#F4F4F5] border border-zinc-950/10 px-2.5 py-1 rounded">
                       {inc.disasterType} · {inc.region}
                     </span>
                   </div>
@@ -267,14 +267,14 @@ export function AdminPage() {
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                     <div className="md:col-span-8 space-y-3">
                       <p className="text-xs text-slate-700 leading-relaxed">{inc.description}</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F1F8F2] p-3 rounded border border-emerald-950/10">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F4F4F5] p-3 rounded border border-zinc-950/10">
                         <div>
                           <p className="text-[11px] text-slate-500">Location / Landmark</p>
-                          <p className="font-medium text-[#163B2B]">{inc.locationText || 'Not specified'}</p>
+                          <p className="font-medium text-[#0A0A0A]">{inc.locationText || 'Not specified'}</p>
                         </div>
                         <div>
                           <p className="text-[11px] text-slate-500">People Affected</p>
-                          <p className="font-medium text-[#163B2B]">
+                          <p className="font-medium text-[#0A0A0A]">
                             {inc.peopleAffected ?? 'Not specified'}
                           </p>
                         </div>
@@ -291,7 +291,7 @@ export function AdminPage() {
                         <img
                           src={inc.photoDataUrl}
                           alt={`Attachment for ${inc.id}`}
-                          className="w-full h-36 object-cover rounded border border-emerald-950/15"
+                          className="w-full h-36 object-cover rounded border border-zinc-950/15"
                         />
                       </div>
                     )}
@@ -311,7 +311,7 @@ export function AdminPage() {
                               [inc.id]: e.target.value as EmergencyCategory,
                             }))
                           }
-                          className="text-xs border border-emerald-950/20 rounded px-2.5 py-1.5 bg-white"
+                          className="text-xs border border-zinc-950/20 rounded px-2.5 py-1.5 bg-white"
                         >
                           {ALL_EMERGENCY_CATEGORIES.map((c) => (
                             <option key={c} value={c}>{c}</option>
@@ -330,7 +330,7 @@ export function AdminPage() {
                               [inc.id]: e.target.value as PriorityLevel,
                             }))
                           }
-                          className="text-xs border border-emerald-950/20 rounded px-2.5 py-1.5 bg-white"
+                          className="text-xs border border-zinc-950/20 rounded px-2.5 py-1.5 bg-white"
                         >
                           <option value="CRITICAL">CRITICAL</option>
                           <option value="HIGH">HIGH</option>
@@ -345,7 +345,7 @@ export function AdminPage() {
                         type="button"
                         disabled={actionBusyId === inc.id}
                         onClick={() => handleApproveRequest(inc)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Approve Request
@@ -407,11 +407,11 @@ export function AdminPage() {
       )}
 
       {tab === 'contact' && contactForm && (
-        <div className="max-w-2xl bg-white border border-emerald-950/10 rounded-md p-6 space-y-4">
+        <div className="max-w-2xl bg-white border border-zinc-950/10 rounded-md p-6 space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-            <Phone className="w-4 h-4 text-[#15803D]" />
+            <Phone className="w-4 h-4 text-[#18181B]" />
             <div>
-              <h2 className="text-sm font-bold text-[#163B2B]">
+              <h2 className="text-sm font-bold text-[#0A0A0A]">
                 Default Rescue Team Head Contact Information
               </h2>
               <p className="text-xs text-slate-500">
@@ -428,7 +428,7 @@ export function AdminPage() {
                   required
                   value={contactForm.name}
                   onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm"
                 />
               </div>
               <div>
@@ -437,7 +437,7 @@ export function AdminPage() {
                   required
                   value={contactForm.designation}
                   onChange={(e) => setContactForm({ ...contactForm, designation: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm"
                 />
               </div>
               <div>
@@ -446,7 +446,7 @@ export function AdminPage() {
                   required
                   value={contactForm.contactNumber}
                   onChange={(e) => setContactForm({ ...contactForm, contactNumber: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm font-mono"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm font-mono"
                 />
               </div>
               <div>
@@ -456,7 +456,7 @@ export function AdminPage() {
                   type="email"
                   value={contactForm.email}
                   onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm"
                 />
               </div>
               <div>
@@ -465,7 +465,7 @@ export function AdminPage() {
                   required
                   value={contactForm.team}
                   onChange={(e) => setContactForm({ ...contactForm, team: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm"
                 />
               </div>
               <div>
@@ -474,7 +474,7 @@ export function AdminPage() {
                   required
                   value={contactForm.region}
                   onChange={(e) => setContactForm({ ...contactForm, region: e.target.value })}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md text-sm"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md text-sm"
                 />
               </div>
             </div>
@@ -485,7 +485,7 @@ export function AdminPage() {
               <button
                 type="submit"
                 disabled={savingContact}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
               >
                 <Save className="w-3.5 h-3.5" />
                 {savingContact ? 'Saving…' : 'Save Contact Information'}
@@ -500,7 +500,7 @@ export function AdminPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F5F7FA] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                <tr className="bg-[#F4F4F5] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                   <th className="py-2.5 px-4">User</th>
                   <th className="py-2.5 px-4">Organisation</th>
                   <th className="py-2.5 px-4">Role</th>
@@ -510,9 +510,9 @@ export function AdminPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-[#F5F7FA]/70">
+                  <tr key={u.id} className="hover:bg-[#F4F4F5]/70">
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[#101B2D] text-sm">{u.name}</p>
+                      <p className="font-semibold text-[#0A0A0A] text-sm">{u.name}</p>
                       <p className="font-mono text-[11px] text-slate-500">{u.email}</p>
                     </td>
                     <td className="py-3 px-4 text-slate-600">{u.organization}</td>
@@ -529,7 +529,7 @@ export function AdminPage() {
                       </select>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={u.active ? 'text-[#15803D] font-medium' : 'text-slate-400'}>
+                      <span className={u.active ? 'text-[#18181B] font-medium' : 'text-slate-400'}>
                         {u.active ? 'Active' : 'Deactivated'}
                       </span>
                     </td>
@@ -538,7 +538,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleUserUpdate(u.id, { active: !u.active })}
-                          className="text-xs font-semibold text-[#172B4D] hover:text-[#3B82F6]"
+                          className="text-xs font-semibold text-[#18181B] hover:text-[#3B82F6]"
                         >
                           {u.active ? 'Deactivate' : 'Reactivate'}
                         </button>
@@ -557,7 +557,7 @@ export function AdminPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-[11px] font-semibold text-slate-600">
+                <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-[11px] font-semibold text-slate-600">
                   <th className="py-2.5 px-4">Timestamp</th>
                   <th className="py-2.5 px-4">Actor</th>
                   <th className="py-2.5 px-4">Action</th>
@@ -574,15 +574,15 @@ export function AdminPage() {
                       {formatDateTime(l.timestamp)}
                     </td>
                     <td className="py-2.5 px-4 whitespace-nowrap">
-                      <span className="font-medium text-[#163B2B]">{l.actorName}</span>{' '}
+                      <span className="font-medium text-[#0A0A0A]">{l.actorName}</span>{' '}
                       <span className="text-slate-400">({l.actorRole})</span>
                     </td>
-                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#15803D]">{l.action}</td>
+                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#18181B]">{l.action}</td>
                     <td className="py-2.5 px-4 font-mono text-slate-600">{l.targetId}</td>
                     <td className="py-2.5 px-4 text-slate-500 font-mono text-[11px]">
                       {l.previousState || '—'}
                     </td>
-                    <td className="py-2.5 px-4 text-[#166534] font-mono text-[11px]">
+                    <td className="py-2.5 px-4 text-[#27272A] font-mono text-[11px]">
                       {l.updatedState || '—'}
                     </td>
                     <td className="py-2.5 px-4 text-slate-600">{l.details}</td>
@@ -596,7 +596,7 @@ export function AdminPage() {
 
       {tab === 'alerts' && (
         <div className="max-w-2xl bg-white border border-slate-200 rounded-md p-6">
-          <h2 className="text-sm font-semibold text-[#101B2D] flex items-center gap-2 mb-4">
+          <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2 mb-4">
             <Bell className="w-4 h-4 text-[#EF4444]" />
             Broadcast Demonstration Disaster Alert
           </h2>
@@ -681,7 +681,7 @@ export function AdminPage() {
           <div className="space-y-4 text-sm">
             <label className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4 cursor-pointer">
               <div>
-                <p className="font-semibold text-[#101B2D]">Demonstration Mode</p>
+                <p className="font-semibold text-[#0A0A0A]">Demonstration Mode</p>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Uses clearly labelled sample data and local NLP classification fallback.
                 </p>
@@ -721,25 +721,25 @@ export function AdminPage() {
             <div className="grid grid-cols-2 gap-4 text-xs text-slate-600 border-b border-slate-100 pb-4">
               <div>
                 <p className="text-slate-400">Server AI Key Status</p>
-                <p className="font-semibold text-[#101B2D] mt-0.5">
+                <p className="font-semibold text-[#0A0A0A] mt-0.5">
                   {config.aiLiveAvailable ? `Configured (${config.aiModel})` : 'Using local NLP fallback'}
                 </p>
               </div>
               <div>
                 <p className="text-slate-400">Voice Speech-to-Text</p>
-                <p className="font-semibold text-[#101B2D] mt-0.5">Not configured</p>
+                <p className="font-semibold text-[#0A0A0A] mt-0.5">Not configured</p>
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-2">
               <div>
-                <p className="text-sm font-semibold text-[#101B2D]">Reset Demonstration Dataset</p>
+                <p className="text-sm font-semibold text-[#0A0A0A]">Reset Demonstration Dataset</p>
                 <p className="text-xs text-slate-500">Restore original seeded incidents, resources, and duplicate flags.</p>
               </div>
               <button
                 type="button"
                 onClick={handleResetDemo}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#101B2D] bg-white border border-slate-300 rounded-md hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-slate-300 rounded-md hover:bg-slate-50"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Demo Data

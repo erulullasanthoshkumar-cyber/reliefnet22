@@ -98,7 +98,7 @@ function getScaleStyle(scale: ExcelDatabaseScale): string {
   if (scale === 'Catastrophic') return 'bg-red-50 text-[#B91C1C] border-red-200';
   if (scale === 'Severe') return 'bg-orange-50 text-[#C2410C] border-orange-200';
   if (scale === 'Moderate') return 'bg-amber-50 text-[#A16207] border-amber-200';
-  return 'bg-emerald-50 text-[#15803D] border-emerald-200';
+  return 'bg-zinc-100 text-[#18181B] border-zinc-300';
 }
 
 export function ExcelDatabasePage() {
@@ -212,9 +212,9 @@ export function ExcelDatabasePage() {
 
   if (!canAccess) {
     return (
-      <div className="bg-white border border-emerald-950/10 rounded-md p-8 text-center">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-8 text-center">
         <ShieldCheck className="w-8 h-8 text-slate-400 mx-auto" />
-        <h2 className="text-base font-semibold text-[#163B2B] mt-3">
+        <h2 className="text-base font-semibold text-[#0A0A0A] mt-3">
           Authorised access required
         </h2>
         <p className="text-sm text-slate-500 mt-1">
@@ -391,7 +391,7 @@ export function ExcelDatabasePage() {
               type="button"
               onClick={handleSync}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-[#F1F8F2] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-[#F4F4F5] disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
               {syncing ? 'Syncing…' : 'Sync Live Data'}
@@ -400,7 +400,7 @@ export function ExcelDatabasePage() {
               type="button"
               onClick={() => void handleDownloadXlsx('master', 'ReliefNet_Master_Database.xlsx')}
               disabled={downloadingKey === 'master'}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
             >
               <Download className="w-3.5 h-3.5" />
               {downloadingKey === 'master' ? 'Preparing…' : 'Download Full Workbook (.xlsx)'}
@@ -416,17 +416,17 @@ export function ExcelDatabasePage() {
       )}
 
       {/* Database Folder Explorer */}
-      <div className="bg-white border border-emerald-950/15 rounded-md overflow-hidden">
-        <div className="px-4 py-3 bg-[#163B2B] text-white flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white border border-zinc-950/15 rounded-md overflow-hidden">
+        <div className="px-4 py-3 bg-[#0A0A0A] text-white flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-semibold">
-            <FolderOpen className="w-4 h-4 text-[#86EFAC]" />
+            <FolderOpen className="w-4 h-4 text-[#D4D4D8]" />
             <span>Folder: /{folderName}/</span>
           </div>
-          <span className="text-[11px] font-mono text-emerald-100/80">
+          <span className="text-[11px] font-mono text-zinc-200/80">
             {files.length} Excel workbooks · auto-updated on every edit
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-emerald-950/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-950/10">
           {files.map((file) => {
             const isSheetActive =
               (file.key === 'incidents' && activeSheet === 'incidents') ||
@@ -436,17 +436,17 @@ export function ExcelDatabasePage() {
               <div
                 key={file.key}
                 className={`p-4 flex flex-col justify-between gap-3 transition-colors ${
-                  isSheetActive ? 'bg-[#F1F8F2]' : 'bg-white hover:bg-slate-50/70'
+                  isSheetActive ? 'bg-[#F4F4F5]' : 'bg-white hover:bg-slate-50/70'
                 }`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <FileSpreadsheet className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />
+                    <FileSpreadsheet className="w-5 h-5 text-[#18181B] shrink-0 mt-0.5" />
                     <span className="text-[10px] font-mono text-slate-500">
                       {formatFileSize(file.sizeBytes)}
                     </span>
                   </div>
-                  <p className="text-xs font-bold font-mono text-[#163B2B] break-all">
+                  <p className="text-xs font-bold font-mono text-[#0A0A0A] break-all">
                     {file.fileName}
                   </p>
                   <p className="text-[11px] text-slate-600 leading-snug">{file.label}</p>
@@ -461,8 +461,8 @@ export function ExcelDatabasePage() {
                       onClick={() => setActiveSheet(file.key as ActiveSheet)}
                       className={`flex-1 px-2.5 py-1.5 text-[11px] font-semibold rounded border transition-colors ${
                         isSheetActive
-                          ? 'bg-[#163B2B] text-white border-[#163B2B]'
-                          : 'bg-white text-[#163B2B] border-emerald-950/20 hover:bg-[#F1F8F2]'
+                          ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                          : 'bg-white text-[#0A0A0A] border-zinc-950/20 hover:bg-[#F4F4F5]'
                       }`}
                     >
                       {isSheetActive ? 'Viewing' : 'Open Sheet'}
@@ -474,7 +474,7 @@ export function ExcelDatabasePage() {
                     onClick={() => void handleDownloadXlsx(file.key, file.fileName)}
                     className={`${
                       file.key === 'master' ? 'w-full' : 'shrink-0'
-                    } inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold rounded bg-[#15803D] hover:bg-[#166534] text-white disabled:opacity-60`}
+                    } inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold rounded bg-[#18181B] hover:bg-[#27272A] text-white disabled:opacity-60`}
                   >
                     <Download className="w-3 h-3" />
                     {file.key === 'master' ? 'Download .xlsx' : '.xlsx'}
@@ -489,16 +489,16 @@ export function ExcelDatabasePage() {
       {/* Summary KPI Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
-          { label: 'Total Records', val: summary?.totalRecords ?? 0, color: 'text-[#163B2B]' },
-          { label: 'Resolved (Yes)', val: summary?.resolvedCount ?? 0, color: 'text-[#15803D]' },
+          { label: 'Total Records', val: summary?.totalRecords ?? 0, color: 'text-[#0A0A0A]' },
+          { label: 'Resolved (Yes)', val: summary?.resolvedCount ?? 0, color: 'text-[#18181B]' },
           { label: 'Unresolved (No)', val: summary?.unresolvedCount ?? 0, color: 'text-[#B91C1C]' },
-          { label: 'Resolution Rate', val: `${summary?.resolutionRatePct ?? 0}%`, color: 'text-[#166534]' },
+          { label: 'Resolution Rate', val: `${summary?.resolutionRatePct ?? 0}%`, color: 'text-[#27272A]' },
           { label: 'Severe / Catastrophic', val: severeCount, color: 'text-[#C2410C]' },
-          { label: 'Supplies Sent', val: summary?.withSuppliesCount ?? 0, color: 'text-[#163B2B]' },
+          { label: 'Supplies Sent', val: summary?.withSuppliesCount ?? 0, color: 'text-[#0A0A0A]' },
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="bg-white border border-emerald-950/10 rounded-md px-4 py-3"
+            className="bg-white border border-zinc-950/10 rounded-md px-4 py-3"
           >
             <p className="text-[11px] text-slate-500 font-medium">{kpi.label}</p>
             <p className={`text-xl font-bold font-mono tabular-nums mt-0.5 ${kpi.color}`}>
@@ -509,8 +509,8 @@ export function ExcelDatabasePage() {
       </div>
 
       {/* Sheet Tabs + Toolbar */}
-      <div className="bg-white border border-emerald-950/15 rounded-md overflow-hidden">
-        <div className="px-4 pt-3 border-b border-emerald-950/10 bg-[#F1F8F2] flex flex-wrap items-end justify-between gap-3">
+      <div className="bg-white border border-zinc-950/15 rounded-md overflow-hidden">
+        <div className="px-4 pt-3 border-b border-zinc-950/10 bg-[#F4F4F5] flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-wrap gap-1">
             {[
               { id: 'incidents' as const, label: '01_Incident_Records', count: records.length },
@@ -525,8 +525,8 @@ export function ExcelDatabasePage() {
                   onClick={() => setActiveSheet(tab.id)}
                   className={`px-3.5 py-2 text-xs font-semibold font-mono rounded-t border-t border-l border-r transition-colors ${
                     active
-                      ? 'bg-white text-[#15803D] border-emerald-950/15 -mb-px'
-                      : 'bg-emerald-50/70 text-slate-600 border-transparent hover:text-[#163B2B]'
+                      ? 'bg-white text-[#18181B] border-zinc-950/15 -mb-px'
+                      : 'bg-zinc-100/70 text-slate-600 border-transparent hover:text-[#0A0A0A]'
                   }`}
                 >
                   {tab.label}
@@ -541,7 +541,7 @@ export function ExcelDatabasePage() {
                 <button
                   type="button"
                   onClick={openAddModal}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#163B2B] hover:bg-[#15803D] rounded-md"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0A0A0A] hover:bg-[#18181B] rounded-md"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Record
@@ -550,7 +550,7 @@ export function ExcelDatabasePage() {
                   type="button"
                   onClick={() => void handleDownloadCsv('incidents')}
                   disabled={downloadingKey === 'csv-incidents'}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export CSV
@@ -562,7 +562,7 @@ export function ExcelDatabasePage() {
                 type="button"
                 onClick={() => void handleDownloadCsv('supplies')}
                 disabled={downloadingKey === 'csv-supplies'}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100"
               >
                 <Download className="w-3.5 h-3.5" />
                 Export CSV
@@ -573,7 +573,7 @@ export function ExcelDatabasePage() {
 
         {/* Search & Filters */}
         {activeSheet !== 'summary' && (
-          <div className="p-4 border-b border-emerald-950/10 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="p-4 border-b border-zinc-950/10 flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -585,7 +585,7 @@ export function ExcelDatabasePage() {
                     ? 'Search problem, location, region, supplies sent, status…'
                     : 'Search supply item, category, destination, organization…'
                 }
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md focus:outline-none focus:border-[#15803D]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md focus:outline-none focus:border-[#18181B]"
               />
             </div>
             {activeSheet === 'incidents' && (
@@ -593,7 +593,7 @@ export function ExcelDatabasePage() {
                 <select
                   value={resolvedFilter}
                   onChange={(e) => setResolvedFilter(e.target.value as 'all' | 'yes' | 'no')}
-                  className="text-xs border border-emerald-950/20 rounded-md px-3 py-2 bg-white"
+                  className="text-xs border border-zinc-950/20 rounded-md px-3 py-2 bg-white"
                   aria-label="Filter by resolved status"
                 >
                   <option value="all">Resolved: All</option>
@@ -605,7 +605,7 @@ export function ExcelDatabasePage() {
                   onChange={(e) =>
                     setScaleFilter(e.target.value as 'all' | ExcelDatabaseScale)
                   }
-                  className="text-xs border border-emerald-950/20 rounded-md px-3 py-2 bg-white"
+                  className="text-xs border border-zinc-950/20 rounded-md px-3 py-2 bg-white"
                   aria-label="Filter by scale"
                 >
                   <option value="all">Scale: All</option>
@@ -624,7 +624,7 @@ export function ExcelDatabasePage() {
         {loading ? (
           <div className="p-8 space-y-2.5">
             {[1, 2, 3, 4, 5].map((n) => (
-              <div key={n} className="h-10 bg-emerald-50 rounded animate-pulse" />
+              <div key={n} className="h-10 bg-zinc-100 rounded animate-pulse" />
             ))}
           </div>
         ) : activeSheet === 'incidents' ? (
@@ -653,38 +653,38 @@ export function ExcelDatabasePage() {
                     <th className="px-3 py-1 text-left border-r border-slate-200">J</th>
                     <th className="px-3 py-1 text-center">Actions</th>
                   </tr>
-                  <tr className="bg-[#F1F8F2] text-[11px] font-semibold text-[#163B2B] border-b border-emerald-950/15">
-                    <th className="px-2 py-2.5 text-center border-r border-emerald-950/10 font-mono text-slate-400">
+                  <tr className="bg-[#F4F4F5] text-[11px] font-semibold text-[#0A0A0A] border-b border-zinc-950/15">
+                    <th className="px-2 py-2.5 text-center border-r border-zinc-950/10 font-mono text-slate-400">
                       Row
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Record ID
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 min-w-[230px]">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 min-w-[230px]">
                       Problem
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 min-w-[170px]">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 min-w-[170px]">
                       Location
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Scale
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Affected
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Priority
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Resolved?
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 min-w-[210px]">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 min-w-[210px]">
                       Supplies Sent
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Status
                     </th>
-                    <th className="px-3 py-2.5 text-left border-r border-emerald-950/10 whitespace-nowrap">
+                    <th className="px-3 py-2.5 text-left border-r border-zinc-950/10 whitespace-nowrap">
                       Assigned Team
                     </th>
                     <th className="px-3 py-2.5 text-center whitespace-nowrap">Edit / Remove</th>
@@ -694,22 +694,22 @@ export function ExcelDatabasePage() {
                   {filteredRecords.map((rec, idx) => (
                     <tr
                       key={rec.id}
-                      className={idx % 2 === 1 ? 'bg-[#F8FCF9] hover:bg-emerald-50/60' : 'bg-white hover:bg-emerald-50/60'}
+                      className={idx % 2 === 1 ? 'bg-[#FAFAFA] hover:bg-zinc-100/60' : 'bg-white hover:bg-zinc-100/60'}
                     >
                       <td className="px-2 py-2.5 text-center font-mono text-[11px] text-slate-400 border-r border-slate-200 bg-slate-50">
                         {idx + 1}
                       </td>
-                      <td className="px-3 py-2.5 font-mono font-semibold text-[#163B2B] border-r border-slate-200 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono font-semibold text-[#0A0A0A] border-r border-slate-200 whitespace-nowrap">
                         {rec.id}
                       </td>
                       <td className="px-3 py-2.5 border-r border-slate-200">
-                        <p className="font-medium text-[#1F2937] leading-snug">{rec.problem}</p>
+                        <p className="font-medium text-[#18181B] leading-snug">{rec.problem}</p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
                           {rec.category} · {rec.disasterType}
                         </p>
                       </td>
                       <td className="px-3 py-2.5 border-r border-slate-200">
-                        <p className="text-[#1F2937] leading-snug">{rec.location}</p>
+                        <p className="text-[#18181B] leading-snug">{rec.location}</p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
                           {rec.region}
                           {rec.state ? `, ${rec.state}` : ''}
@@ -737,7 +737,7 @@ export function ExcelDatabasePage() {
                           title="Click to toggle Resolved status"
                           className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded border transition-colors ${
                             rec.resolved
-                              ? 'bg-emerald-50 text-[#15803D] border-emerald-300 hover:bg-emerald-100'
+                              ? 'bg-zinc-100 text-[#18181B] border-zinc-300 hover:bg-zinc-200'
                               : 'bg-red-50 text-[#B91C1C] border-red-200 hover:bg-red-100'
                           }`}
                         >
@@ -752,7 +752,7 @@ export function ExcelDatabasePage() {
                       <td className="px-3 py-2.5 text-slate-700 border-r border-slate-200 leading-snug">
                         {rec.suppliesSent || 'Pending dispatch'}
                       </td>
-                      <td className="px-3 py-2.5 font-medium text-[#163B2B] border-r border-slate-200 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-medium text-[#0A0A0A] border-r border-slate-200 whitespace-nowrap">
                         {rec.status}
                       </td>
                       <td className="px-3 py-2.5 text-slate-600 border-r border-slate-200 whitespace-nowrap">
@@ -763,7 +763,7 @@ export function ExcelDatabasePage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(rec)}
-                            className="p-1.5 text-[#163B2B] hover:bg-emerald-100 rounded border border-emerald-950/15"
+                            className="p-1.5 text-[#0A0A0A] hover:bg-zinc-200 rounded border border-zinc-950/15"
                             title="Edit row"
                             aria-label={`Edit ${rec.id}`}
                           >
@@ -792,17 +792,17 @@ export function ExcelDatabasePage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-xs min-w-[1050px]">
               <thead>
-                <tr className="bg-[#F1F8F2] text-[11px] font-semibold text-[#163B2B] border-b border-emerald-950/15">
-                  <th className="px-2 py-2.5 text-center border-r border-emerald-950/10 font-mono text-slate-400">
+                <tr className="bg-[#F4F4F5] text-[11px] font-semibold text-[#0A0A0A] border-b border-zinc-950/15">
+                  <th className="px-2 py-2.5 text-center border-r border-zinc-950/10 font-mono text-slate-400">
                     Row
                   </th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Supply ID</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Supply Item</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Category</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Quantity</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Destination</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Organization</th>
-                  <th className="px-3 py-2.5 text-left border-r border-emerald-950/10">Linked Incident</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Supply ID</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Supply Item</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Category</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Quantity</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Destination</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Organization</th>
+                  <th className="px-3 py-2.5 text-left border-r border-zinc-950/10">Linked Incident</th>
                   <th className="px-3 py-2.5 text-left">Status</th>
                 </tr>
               </thead>
@@ -810,21 +810,21 @@ export function ExcelDatabasePage() {
                 {filteredSupplies.map((s, idx) => (
                   <tr
                     key={`${s.supplyId}-${idx}`}
-                    className={idx % 2 === 1 ? 'bg-[#F8FCF9]' : 'bg-white'}
+                    className={idx % 2 === 1 ? 'bg-[#FAFAFA]' : 'bg-white'}
                   >
                     <td className="px-2 py-2.5 text-center font-mono text-[11px] text-slate-400 border-r border-slate-200 bg-slate-50">
                       {idx + 1}
                     </td>
-                    <td className="px-3 py-2.5 font-mono font-semibold text-[#163B2B] border-r border-slate-200 whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-mono font-semibold text-[#0A0A0A] border-r border-slate-200 whitespace-nowrap">
                       {s.supplyId}
                     </td>
-                    <td className="px-3 py-2.5 font-medium text-[#1F2937] border-r border-slate-200">
+                    <td className="px-3 py-2.5 font-medium text-[#18181B] border-r border-slate-200">
                       {s.itemName}
                     </td>
                     <td className="px-3 py-2.5 text-slate-600 border-r border-slate-200 whitespace-nowrap">
                       {s.category}
                     </td>
-                    <td className="px-3 py-2.5 font-mono tabular-nums text-[#163B2B] border-r border-slate-200 whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-mono tabular-nums text-[#0A0A0A] border-r border-slate-200 whitespace-nowrap">
                       {s.quantity} {s.unit}
                     </td>
                     <td className="px-3 py-2.5 text-slate-700 border-r border-slate-200">
@@ -833,10 +833,10 @@ export function ExcelDatabasePage() {
                     <td className="px-3 py-2.5 text-slate-600 border-r border-slate-200">
                       {s.organization}
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] text-[#166534] border-r border-slate-200 whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-mono text-[11px] text-[#27272A] border-r border-slate-200 whitespace-nowrap">
                       {s.linkedIncidentId}
                     </td>
-                    <td className="px-3 py-2.5 font-medium text-[#163B2B] whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-medium text-[#0A0A0A] whitespace-nowrap">
                       {s.dispatchStatus}
                     </td>
                   </tr>
@@ -846,16 +846,16 @@ export function ExcelDatabasePage() {
           </div>
         ) : (
           <div className="p-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="border border-emerald-950/15 rounded-md overflow-hidden">
-              <div className="px-3.5 py-2.5 bg-[#F1F8F2] border-b border-emerald-950/10 text-xs font-semibold text-[#163B2B]">
+            <div className="border border-zinc-950/15 rounded-md overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-[#F4F4F5] border-b border-zinc-950/10 text-xs font-semibold text-[#0A0A0A]">
                 Breakdown by Scale
               </div>
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-slate-200">
                   {SCALE_OPTIONS.map((scale) => (
                     <tr key={scale}>
-                      <td className="px-3.5 py-2.5 font-medium text-[#1F2937]">{scale}</td>
-                      <td className="px-3.5 py-2.5 text-right font-mono font-bold text-[#163B2B]">
+                      <td className="px-3.5 py-2.5 font-medium text-[#18181B]">{scale}</td>
+                      <td className="px-3.5 py-2.5 text-right font-mono font-bold text-[#0A0A0A]">
                         {summary?.byScale[scale] ?? 0}
                       </td>
                     </tr>
@@ -864,8 +864,8 @@ export function ExcelDatabasePage() {
               </table>
             </div>
 
-            <div className="border border-emerald-950/15 rounded-md overflow-hidden">
-              <div className="px-3.5 py-2.5 bg-[#F1F8F2] border-b border-emerald-950/10 text-xs font-semibold text-[#163B2B]">
+            <div className="border border-zinc-950/15 rounded-md overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-[#F4F4F5] border-b border-zinc-950/10 text-xs font-semibold text-[#0A0A0A]">
                 Breakdown by Category
               </div>
               <table className="w-full text-xs">
@@ -880,9 +880,9 @@ export function ExcelDatabasePage() {
                 <tbody className="divide-y divide-slate-200">
                   {(summary?.byCategory ?? []).map((row) => (
                     <tr key={row.category}>
-                      <td className="px-3 py-2 font-medium text-[#1F2937]">{row.category}</td>
+                      <td className="px-3 py-2 font-medium text-[#18181B]">{row.category}</td>
                       <td className="px-2 py-2 text-right font-mono">{row.total}</td>
-                      <td className="px-2 py-2 text-right font-mono text-[#15803D]">{row.resolved}</td>
+                      <td className="px-2 py-2 text-right font-mono text-[#18181B]">{row.resolved}</td>
                       <td className="px-3 py-2 text-right font-mono text-[#B91C1C]">{row.unresolved}</td>
                     </tr>
                   ))}
@@ -890,8 +890,8 @@ export function ExcelDatabasePage() {
               </table>
             </div>
 
-            <div className="border border-emerald-950/15 rounded-md overflow-hidden">
-              <div className="px-3.5 py-2.5 bg-[#F1F8F2] border-b border-emerald-950/10 text-xs font-semibold text-[#163B2B]">
+            <div className="border border-zinc-950/15 rounded-md overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-[#F4F4F5] border-b border-zinc-950/10 text-xs font-semibold text-[#0A0A0A]">
                 Breakdown by Region
               </div>
               <table className="w-full text-xs">
@@ -906,9 +906,9 @@ export function ExcelDatabasePage() {
                 <tbody className="divide-y divide-slate-200">
                   {(summary?.byRegion ?? []).map((row) => (
                     <tr key={row.region}>
-                      <td className="px-3 py-2 font-medium text-[#1F2937]">{row.region}</td>
+                      <td className="px-3 py-2 font-medium text-[#18181B]">{row.region}</td>
                       <td className="px-2 py-2 text-right font-mono">{row.total}</td>
-                      <td className="px-2 py-2 text-right font-mono text-[#15803D]">{row.resolved}</td>
+                      <td className="px-2 py-2 text-right font-mono text-[#18181B]">{row.resolved}</td>
                       <td className="px-3 py-2 text-right font-mono text-[#B91C1C]">{row.unresolved}</td>
                     </tr>
                   ))}
@@ -921,19 +921,19 @@ export function ExcelDatabasePage() {
 
       {/* Add / Edit Record Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-[1100] bg-[#163B2B]/60 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[1100] bg-[#0A0A0A]/60 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveRecord}
-            className="bg-white border border-emerald-950/20 rounded-md shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-white border border-zinc-950/20 rounded-md shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
           >
-            <div className="px-5 py-3.5 bg-[#163B2B] text-white flex items-center justify-between sticky top-0">
+            <div className="px-5 py-3.5 bg-[#0A0A0A] text-white flex items-center justify-between sticky top-0">
               <h3 className="text-sm font-bold">
                 {editingRecord ? `Edit Record (${editingRecord.id})` : 'Add New Excel Record'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 text-emerald-100 hover:text-white"
+                className="p-1 text-zinc-200 hover:text-white"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -942,23 +942,23 @@ export function ExcelDatabasePage() {
 
             <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-[#163B2B] mb-1">Problem *</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Problem *</label>
                 <input
                   type="text"
                   required
                   value={form.problem}
                   onChange={(e) => setForm((f) => ({ ...f, problem: e.target.value }))}
                   placeholder="Describe the emergency or relief issue"
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-[#F1F8F2]/50 focus:outline-none focus:border-[#15803D]"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-[#F4F4F5]/50 focus:outline-none focus:border-[#18181B]"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Category</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Category</label>
                 <select
                   value={form.category}
                   onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                 >
                   {CATEGORY_OPTIONS.map((c) => (
                     <option key={c} value={c}>
@@ -969,11 +969,11 @@ export function ExcelDatabasePage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Disaster Type</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Disaster Type</label>
                 <select
                   value={form.disasterType}
                   onChange={(e) => setForm((f) => ({ ...f, disasterType: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                 >
                   {DISASTER_OPTIONS.map((d) => (
                     <option key={d} value={d}>
@@ -984,47 +984,47 @@ export function ExcelDatabasePage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Location *</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Location *</label>
                 <input
                   type="text"
                   required
                   value={form.location}
                   onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
                   placeholder="Street, ward, or landmark"
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Region *</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Region *</label>
                 <input
                   type="text"
                   required
                   value={form.region}
                   onChange={(e) => setForm((f) => ({ ...f, region: e.target.value }))}
                   placeholder="e.g. LB Nagar Zone"
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">State</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">State</label>
                 <input
                   type="text"
                   value={form.state}
                   onChange={(e) => setForm((f) => ({ ...f, state: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Scale</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Scale</label>
                 <select
                   value={form.scale}
                   onChange={(e) =>
                     setForm((f) => ({ ...f, scale: e.target.value as ExcelDatabaseScale }))
                   }
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                 >
                   {SCALE_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -1035,25 +1035,25 @@ export function ExcelDatabasePage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">People Affected</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">People Affected</label>
                 <input
                   type="number"
                   min={0}
                   value={form.peopleAffected}
                   onChange={(e) => setForm((f) => ({ ...f, peopleAffected: e.target.value }))}
                   placeholder="Number of people"
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Priority</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Priority</label>
                 <select
                   value={form.priority}
                   onChange={(e) =>
                     setForm((f) => ({ ...f, priority: e.target.value as PriorityLevel }))
                   }
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                 >
                   {PRIORITY_OPTIONS.map((p) => (
                     <option key={p} value={p}>
@@ -1064,11 +1064,11 @@ export function ExcelDatabasePage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Status</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Status</label>
                 <select
                   value={form.status}
                   onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                 >
                   {STATUS_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -1079,7 +1079,7 @@ export function ExcelDatabasePage() {
               </div>
 
               <div className="flex items-center pt-5">
-                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-[#163B2B]">
+                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-[#0A0A0A]">
                   <input
                     type="checkbox"
                     checked={form.resolved}
@@ -1090,66 +1090,66 @@ export function ExcelDatabasePage() {
                         status: e.target.checked ? 'Resolved' : f.status === 'Resolved' ? 'In Progress' : f.status,
                       }))
                     }
-                    className="rounded accent-[#15803D]"
+                    className="rounded accent-[#18181B]"
                   />
                   Problem Resolved (Yes)
                 </label>
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-[#163B2B] mb-1">Supplies Sent</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Supplies Sent</label>
                 <input
                   type="text"
                   value={form.suppliesSent}
                   onChange={(e) => setForm((f) => ({ ...f, suppliesSent: e.target.value }))}
                   placeholder="e.g. 200 Water Kits, 50 Food Packs, 1 Medical Team"
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Assigned Team</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Assigned Team</label>
                 <input
                   type="text"
                   value={form.assignedTeam}
                   onChange={(e) => setForm((f) => ({ ...f, assignedTeam: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-[#163B2B] mb-1">Reporter / Contact</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Reporter / Contact</label>
                 <input
                   type="text"
                   value={form.reporterContact}
                   onChange={(e) => setForm((f) => ({ ...f, reporterContact: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-[#163B2B] mb-1">Notes</label>
+                <label className="block font-semibold text-[#0A0A0A] mb-1">Notes</label>
                 <textarea
                   rows={3}
                   value={form.notes}
                   onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-                  className="w-full px-3 py-2 border border-emerald-950/20 rounded-md"
+                  className="w-full px-3 py-2 border border-zinc-950/20 rounded-md"
                 />
               </div>
             </div>
 
-            <div className="px-5 py-3 bg-[#F1F8F2] border-t border-emerald-950/10 flex justify-end gap-2">
+            <div className="px-5 py-3 bg-[#F4F4F5] border-t border-zinc-950/10 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-emerald-950/20 rounded-md hover:bg-slate-50"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-zinc-950/20 rounded-md hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+                className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
               >
                 {saving ? 'Saving…' : editingRecord ? 'Save & Update Excel' : 'Add & Save Excel'}
               </button>
@@ -1160,9 +1160,9 @@ export function ExcelDatabasePage() {
 
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-[1100] bg-[#163B2B]/60 flex items-center justify-center p-4">
-          <div className="bg-white border border-emerald-950/20 rounded-md shadow-2xl w-full max-w-md p-5 space-y-4">
-            <h3 className="text-sm font-bold text-[#163B2B]">
+        <div className="fixed inset-0 z-[1100] bg-[#0A0A0A]/60 flex items-center justify-center p-4">
+          <div className="bg-white border border-zinc-950/20 rounded-md shadow-2xl w-full max-w-md p-5 space-y-4">
+            <h3 className="text-sm font-bold text-[#0A0A0A]">
               Delete Record {deleteTarget.id}?
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -1173,7 +1173,7 @@ export function ExcelDatabasePage() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-white border border-emerald-950/20 rounded-md hover:bg-slate-50"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-white border border-zinc-950/20 rounded-md hover:bg-slate-50"
               >
                 Cancel
               </button>

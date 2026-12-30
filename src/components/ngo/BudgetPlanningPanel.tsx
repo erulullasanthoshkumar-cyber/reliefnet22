@@ -380,8 +380,8 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2">
-            <Calculator className="w-4 h-4 text-[#15803D]" />
+          <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2">
+            <Calculator className="w-4 h-4 text-[#18181B]" />
             NGO Budget Planning (INR Basic Market Rates)
           </h3>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -390,28 +390,28 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#163B2B] bg-white border border-emerald-950/15 rounded-md cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0A0A0A] bg-white border border-zinc-950/15 rounded-md cursor-pointer">
             <input
               type="checkbox"
               checked={includeResolved}
               onChange={(e) => setIncludeResolved(e.target.checked)}
-              className="rounded accent-[#15803D]"
+              className="rounded accent-[#18181B]"
             />
             Include Resolved
           </label>
           <button
             type="button"
             onClick={() => setShowRatesEditor((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-[#F1F8F2]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-[#F4F4F5]"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#15803D]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#18181B]" />
             {showRatesEditor ? 'Hide Market Rates' : 'Market Rates (₹)'}
           </button>
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={individualRows.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             Export Plan (CSV)
@@ -421,9 +421,9 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
 
       {/* KPI Overview Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white border border-emerald-950/15 rounded-md p-4">
+        <div className="bg-white border border-zinc-950/15 rounded-md p-4">
           <p className="text-[11px] font-medium text-slate-500">Individual Problems Total</p>
-          <p className="text-xl font-bold font-mono tabular-nums text-[#163B2B] mt-1">
+          <p className="text-xl font-bold font-mono tabular-nums text-[#0A0A0A] mt-1">
             {formatINR(totals.individualTotal)}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">
@@ -431,14 +431,14 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
           </p>
         </div>
 
-        <div className="bg-[#F1F8F2] border border-emerald-700/25 rounded-md p-4">
-          <p className="text-[11px] font-medium text-[#166534]">
+        <div className="bg-[#F4F4F5] border border-zinc-700/25 rounded-md p-4">
+          <p className="text-[11px] font-medium text-[#27272A]">
             Grouped Budget ({groupBy === 'region' ? 'By Region' : 'By Category'})
           </p>
-          <p className="text-xl font-bold font-mono tabular-nums text-[#15803D] mt-1">
+          <p className="text-xl font-bold font-mono tabular-nums text-[#18181B] mt-1">
             {formatINR(totals.groupedTotal)}
           </p>
-          <p className="text-[11px] text-[#166534] mt-1 font-medium">
+          <p className="text-[11px] text-[#27272A] mt-1 font-medium">
             Saves {formatINR(totals.totalSavings)} via shared dispatch
           </p>
         </div>
@@ -456,9 +456,9 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
           </p>
         </div>
 
-        <div className="bg-white border border-emerald-950/15 rounded-md p-4">
+        <div className="bg-white border border-zinc-950/15 rounded-md p-4">
           <p className="text-[11px] font-medium text-slate-500">Avg. Cost Per Problem</p>
-          <p className="text-xl font-bold font-mono tabular-nums text-[#163B2B] mt-1">
+          <p className="text-xl font-bold font-mono tabular-nums text-[#0A0A0A] mt-1">
             {formatINR(totals.avgPerIncident)}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">
@@ -469,16 +469,16 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
 
       {/* Editable Basic Market Price Reference Table */}
       {showRatesEditor && (
-        <div className="bg-white border border-emerald-950/15 rounded-md p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-950/10">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#163B2B]">
-              <IndianRupee className="w-4 h-4 text-[#15803D]" />
+        <div className="bg-white border border-zinc-950/15 rounded-md p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-950/10">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A]">
+              <IndianRupee className="w-4 h-4 text-[#18181B]" />
               Basic Market Price &amp; Fare Assumptions (INR)
             </div>
             <button
               type="button"
               onClick={() => setRates(DEFAULT_RATES_INR)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D] hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#18181B] hover:underline"
             >
               <RotateCcw className="w-3 h-3" />
               Reset defaults
@@ -488,7 +488,7 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
             {RATE_FIELDS.map((field) => (
               <label key={field.key} className="space-y-1">
                 <span className="block text-[11px] font-medium text-slate-600">{field.label}</span>
-                <div className="flex items-center border border-emerald-950/20 rounded-md overflow-hidden bg-white">
+                <div className="flex items-center border border-zinc-950/20 rounded-md overflow-hidden bg-white">
                   <input
                     type="number"
                     min={0}
@@ -497,7 +497,7 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                     onChange={(e) => handleRateChange(field.key, e.target.value)}
                     className="w-full px-2.5 py-1.5 font-mono text-xs focus:outline-none"
                   />
-                  <span className="px-2 py-1.5 bg-[#F1F8F2] text-[10px] text-slate-500 border-l border-emerald-950/10 whitespace-nowrap">
+                  <span className="px-2 py-1.5 bg-[#F4F4F5] text-[10px] text-slate-500 border-l border-zinc-950/10 whitespace-nowrap">
                     {field.unit}
                   </span>
                 </div>
@@ -511,8 +511,8 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
       )}
 
       {/* Mode Switcher */}
-      <div className="bg-white border border-emerald-950/15 rounded-md overflow-hidden">
-        <div className="px-4 py-3 bg-[#F1F8F2] border-b border-emerald-950/10 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white border border-zinc-950/15 rounded-md overflow-hidden">
+        <div className="px-4 py-3 bg-[#F4F4F5] border-b border-zinc-950/10 flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex flex-wrap gap-1">
             {(
               [
@@ -529,8 +529,8 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                   viewMode === m.id
                     ? m.id === 'critical'
                       ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
-                      : 'bg-[#163B2B] text-white border-[#163B2B]'
-                    : 'bg-white text-slate-600 border-emerald-950/15 hover:text-[#163B2B]'
+                      : 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                    : 'bg-white text-slate-600 border-zinc-950/15 hover:text-[#0A0A0A]'
                 }`}
               >
                 {m.label}
@@ -540,12 +540,12 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
 
           {viewMode === 'grouped' && (
             <div className="inline-flex items-center gap-2 text-xs">
-              <Layers className="w-3.5 h-3.5 text-[#15803D]" />
+              <Layers className="w-3.5 h-3.5 text-[#18181B]" />
               <span className="text-slate-600 font-medium">Group by:</span>
               <select
                 value={groupBy}
                 onChange={(e) => setGroupBy(e.target.value as GroupByMode)}
-                className="px-2.5 py-1 text-xs border border-emerald-950/20 rounded bg-white"
+                className="px-2.5 py-1 text-xs border border-zinc-950/20 rounded bg-white"
               >
                 <option value="region">Region / Zone</option>
                 <option value="category">Emergency Category</option>
@@ -580,15 +580,15 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {individualRows.map((row) => (
-                    <tr key={row.incident.id} className="hover:bg-[#F1F8F2]/50">
+                    <tr key={row.incident.id} className="hover:bg-[#F4F4F5]/50">
                       <td className="py-3 px-4 max-w-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-[#163B2B]">
+                          <span className="font-mono font-bold text-[#0A0A0A]">
                             {row.incident.id}
                           </span>
                           <StatusLabel status={row.incident.status} />
                         </div>
-                        <p className="font-medium text-[#1F2937] mt-0.5 line-clamp-1">
+                        <p className="font-medium text-[#18181B] mt-0.5 line-clamp-1">
                           {row.incident.title}
                         </p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
@@ -613,14 +613,14 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                       <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-500">
                         {formatINR(row.contingency)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums font-bold text-[#163B2B] whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums font-bold text-[#0A0A0A] whitespace-nowrap">
                         {formatINR(row.totalIndividual)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-[#F1F8F2] border-t border-emerald-950/15 font-bold text-[#163B2B]">
+                  <tr className="bg-[#F4F4F5] border-t border-zinc-950/15 font-bold text-[#0A0A0A]">
                     <td className="py-3 px-4" colSpan={2}>
                       Grand Total (All Problems Solved Individually)
                     </td>
@@ -677,12 +677,12 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                       />
                       <Legend wrapperStyle={{ fontSize: '11px' }} />
                       <Bar dataKey="Individual" fill="#94A3B8" radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="Grouped" fill="#15803D" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="Grouped" fill="#18181B" radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
 
-                <div className="overflow-x-auto border border-emerald-950/10 rounded-md">
+                <div className="overflow-x-auto border border-zinc-950/10 rounded-md">
                   <table className="w-full text-left border-collapse text-xs min-w-[840px]">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
@@ -695,13 +695,13 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                         <th className="py-2.5 px-3 text-right">Bulk Supplies (₹)</th>
                         <th className="py-2.5 px-3 text-right">Shared Freight (₹)</th>
                         <th className="py-2.5 px-3 text-right">Group Total (₹)</th>
-                        <th className="py-2.5 px-4 text-right text-[#15803D]">Est. Savings</th>
+                        <th className="py-2.5 px-4 text-right text-[#18181B]">Est. Savings</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {groupedRows.map((g) => (
-                        <tr key={g.groupKey} className="hover:bg-[#F1F8F2]/50">
-                          <td className="py-3 px-4 font-semibold text-[#163B2B]">
+                        <tr key={g.groupKey} className="hover:bg-[#F4F4F5]/50">
+                          <td className="py-3 px-4 font-semibold text-[#0A0A0A]">
                             {g.groupKey}
                             {g.criticalCount > 0 && (
                               <span className="ml-2 text-[10px] font-mono text-[#B91C1C]">
@@ -720,17 +720,17 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                           <td className="py-3 px-3 text-right font-mono">
                             {formatINR(g.consolidatedTransport)}
                           </td>
-                          <td className="py-3 px-3 text-right font-mono font-bold text-[#163B2B]">
+                          <td className="py-3 px-3 text-right font-mono font-bold text-[#0A0A0A]">
                             {formatINR(g.groupTotal)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#15803D]">
+                          <td className="py-3 px-4 text-right font-mono font-semibold text-[#18181B]">
                             {g.savings > 0 ? `−${formatINR(g.savings)}` : '₹0'}
                           </td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr className="bg-[#F1F8F2] border-t border-emerald-950/15 font-bold text-[#163B2B]">
+                      <tr className="bg-[#F4F4F5] border-t border-zinc-950/15 font-bold text-[#0A0A0A]">
                         <td className="py-3 px-4">Combined Grouped Total</td>
                         <td className="py-3 px-3 text-right font-mono">{individualRows.length}</td>
                         <td className="py-3 px-3 text-right font-mono">{totals.totalPeople}</td>
@@ -746,7 +746,7 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                         <td className="py-3 px-3 text-right font-mono text-sm">
                           {formatINR(totals.groupedTotal)}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono text-[#15803D]">
+                        <td className="py-3 px-4 text-right font-mono text-[#18181B]">
                           −{formatINR(totals.totalSavings)}
                         </td>
                       </tr>
@@ -802,7 +802,7 @@ export function BudgetPlanningPanel({ incidents, resources }: BudgetPlanningPane
                           <span className="font-mono font-bold text-[#B91C1C]">
                             {row.incident.id}
                           </span>
-                          <p className="font-semibold text-[#1F2937] mt-0.5">
+                          <p className="font-semibold text-[#18181B] mt-0.5">
                             {row.incident.title}
                           </p>
                           <p className="text-[10px] text-slate-500 mt-0.5">{row.itemSummary}</p>

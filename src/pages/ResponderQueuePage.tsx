@@ -395,9 +395,9 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
   const canAccess = user?.role === 'responder' || user?.role === 'admin';
   if (!canAccess) {
     return (
-      <div className="bg-white border border-emerald-950/10 rounded-md p-8 text-center">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-8 text-center">
         <ShieldCheck className="w-8 h-8 text-slate-400 mx-auto" />
-        <h2 className="text-base font-semibold text-[#163B2B] mt-3">
+        <h2 className="text-base font-semibold text-[#0A0A0A] mt-3">
           Responder or Administrator access required
         </h2>
         <p className="text-sm text-slate-500 mt-1">
@@ -798,29 +798,29 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
 
       {/* Prominent Rescue Team Command Contact Card */}
       {contact && (
-        <div className="bg-[#163B2B] text-white rounded-md p-5 border border-emerald-950/20">
+        <div className="bg-[#0A0A0A] text-white rounded-md p-5 border border-zinc-950/20">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#86EFAC]">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#D4D4D8]">
                 <Users className="w-4 h-4" />
                 Rescue Team Command Contact
               </div>
               <h2 className="text-lg font-bold tracking-tight">{contact.name}</h2>
-              <p className="text-xs text-emerald-100/85">
+              <p className="text-xs text-zinc-200/85">
                 {contact.designation} · {contact.team}
               </p>
-              <p className="text-[11px] text-emerald-200/70">Zone: {contact.region}</p>
+              <p className="text-[11px] text-zinc-300/70">Zone: {contact.region}</p>
             </div>
             <div className="flex flex-col sm:items-end gap-1.5 text-xs">
-              <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-[#86EFAC]">
+              <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-[#D4D4D8]">
                 <Phone className="w-4 h-4" />
                 {contact.contactNumber}
               </span>
-              <span className="inline-flex items-center gap-2 text-emerald-100/90">
+              <span className="inline-flex items-center gap-2 text-zinc-200/90">
                 <Mail className="w-3.5 h-3.5" />
                 {contact.email}
               </span>
-              <span className="mt-1 inline-block text-[10px] px-2 py-0.5 rounded bg-white/10 text-emerald-100 border border-white/15">
+              <span className="mt-1 inline-block text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-200 border border-white/15">
                 Default SMS &amp; Gmail rescue alert contact (configurable in Admin)
               </span>
             </div>
@@ -828,12 +828,12 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
           <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs">
               {gmailEmail && gmailToken ? (
-                <p className="text-[#86EFAC] flex items-center gap-2 font-medium">
+                <p className="text-[#D4D4D8] flex items-center gap-2 font-medium">
                   <Mail className="w-3.5 h-3.5" />
                   Gmail connected: <span className="font-mono">{gmailEmail}</span>
                 </p>
               ) : (
-                <p className="text-emerald-100/80">
+                <p className="text-zinc-200/80">
                   Connect your Gmail account to send rescue alert emails directly to{' '}
                   <span className="font-mono font-semibold text-white">
                     {contact.email || '25eg105p17@anurag.edu.in'}
@@ -867,15 +867,15 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
       {/* Priority Summary Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {[
-          { label: 'All Approved', val: counts.total, color: 'text-[#163B2B]' },
+          { label: 'All Approved', val: counts.total, color: 'text-[#0A0A0A]' },
           { label: 'Critical', val: counts.critical, color: 'text-[#B91C1C]' },
           { label: 'High', val: counts.high, color: 'text-[#C2410C]' },
           { label: 'Medium', val: counts.medium, color: 'text-[#A16207]' },
-          { label: 'Low', val: counts.low, color: 'text-[#15803D]' },
+          { label: 'Low', val: counts.low, color: 'text-[#18181B]' },
         ].map((item) => (
           <div
             key={item.label}
-            className="bg-white border border-emerald-950/10 rounded-md px-4 py-3"
+            className="bg-white border border-zinc-950/10 rounded-md px-4 py-3"
           >
             <p className="text-[11px] text-slate-500 font-medium">{item.label}</p>
             <p className={`text-xl font-bold font-mono tabular-nums mt-0.5 ${item.color}`}>
@@ -886,7 +886,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
       </div>
 
       {/* Filters & Search */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-4 space-y-3">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -895,7 +895,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by Incident ID, category, or location..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md focus:outline-none focus:border-[#15803D]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md focus:outline-none focus:border-[#18181B]"
             />
           </div>
           <span className="text-xs font-mono text-slate-500 shrink-0">
@@ -910,8 +910,8 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               onClick={() => setActiveFilter(opt)}
               className={`px-3 py-1.5 text-[11px] font-semibold rounded border transition-colors ${
                 activeFilter === opt
-                  ? 'bg-[#15803D] text-white border-[#15803D]'
-                  : 'bg-white text-slate-600 border-emerald-950/15 hover:bg-[#F1F8F2]'
+                  ? 'bg-[#18181B] text-white border-[#18181B]'
+                  : 'bg-white text-slate-600 border-zinc-950/15 hover:bg-[#F4F4F5]'
               }`}
             >
               {opt}
@@ -929,9 +929,9 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
       {/* Queue + Detail/Alert Panel */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Left: Sorted Incident List */}
-        <div className="xl:col-span-6 bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-          <div className="px-4 py-3 bg-[#F1F8F2] border-b border-emerald-950/10 flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-[#163B2B]">
+        <div className="xl:col-span-6 bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+          <div className="px-4 py-3 bg-[#F4F4F5] border-b border-zinc-950/10 flex items-center justify-between">
+            <h3 className="text-xs font-semibold text-[#0A0A0A]">
               Approved Incident Queue (Sorted by Priority)
             </h3>
             <span className="text-[11px] text-slate-500">Oldest first within priority</span>
@@ -940,7 +940,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
           {loading ? (
             <div className="p-6 space-y-3">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-16 bg-emerald-50 rounded animate-pulse" />
+                <div key={n} className="h-16 bg-zinc-100 rounded animate-pulse" />
               ))}
             </div>
           ) : filteredIncidents.length === 0 ? (
@@ -960,22 +960,22 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     onClick={() => setSelectedId(inc.id)}
                     className={`w-full text-left p-4 transition-colors ${
-                      isSelected ? 'bg-[#F1F8F2] border-l-4 border-[#15803D]' : 'hover:bg-slate-50'
+                      isSelected ? 'bg-[#F4F4F5] border-l-4 border-[#18181B]' : 'hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#163B2B]">{inc.id}</span>
+                        <span className="font-mono text-xs font-bold text-[#0A0A0A]">{inc.id}</span>
                         <PriorityLabel priority={inc.priorityRecommendation} />
                       </div>
                       <StatusLabel status={inc.status} />
                     </div>
-                    <p className="text-sm font-semibold text-[#1F2937] mt-1.5 line-clamp-1">
+                    <p className="text-sm font-semibold text-[#18181B] mt-1.5 line-clamp-1">
                       {inc.title}
                     </p>
                     <p className="text-xs text-slate-600 mt-1 line-clamp-2">{inc.description}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
-                      <span className="font-medium text-[#166534]">{inc.category}</span>
+                      <span className="font-medium text-[#27272A]">{inc.category}</span>
                       <span>·</span>
                       <span>{inc.locationText || inc.region}</span>
                       <span>·</span>
@@ -993,23 +993,23 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
         {/* Right: Selected Incident Details, AI Rescue Alert Generator & Status Updater */}
         <div className="xl:col-span-6 space-y-5">
           {!selectedIncident ? (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-8 text-center text-sm text-slate-500">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-8 text-center text-sm text-slate-500">
               Select an incident from the Active Incident Queue to inspect full details, generate a rescue alert, and update response progress.
             </div>
           ) : (
             <>
               {/* Incident Full Details */}
-              <div className="bg-white border border-emerald-950/10 rounded-md p-5 space-y-4">
+              <div className="bg-white border border-zinc-950/10 rounded-md p-5 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[#163B2B]">
+                      <span className="font-mono text-xs font-bold text-[#0A0A0A]">
                         {selectedIncident.id}
                       </span>
                       <PriorityLabel priority={selectedIncident.priorityRecommendation} />
                       <VerificationLabel status={selectedIncident.verificationStatus} />
                     </div>
-                    <h3 className="text-base font-bold text-[#163B2B] mt-1">
+                    <h3 className="text-base font-bold text-[#0A0A0A] mt-1">
                       {selectedIncident.title}
                     </h3>
                   </div>
@@ -1024,21 +1024,21 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                   <img
                     src={selectedIncident.photoDataUrl}
                     alt={`Emergency evidence for ${selectedIncident.id}`}
-                    className="w-full max-h-52 object-cover rounded border border-emerald-950/10"
+                    className="w-full max-h-52 object-cover rounded border border-zinc-950/10"
                   />
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F1F8F2] p-3.5 rounded-md border border-emerald-950/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F4F4F5] p-3.5 rounded-md border border-zinc-950/10">
                   <div>
                     <p className="text-[11px] text-slate-500">Citizen Reporter</p>
-                    <p className="font-semibold text-[#163B2B]">{selectedIncident.reporterName}</p>
+                    <p className="font-semibold text-[#0A0A0A]">{selectedIncident.reporterName}</p>
                     <p className="font-mono text-[11px] text-slate-600">
                       {selectedIncident.reporterPhone || 'No phone provided'}
                     </p>
                   </div>
                   <div>
                     <p className="text-[11px] text-slate-500">Location &amp; Region</p>
-                    <p className="font-semibold text-[#163B2B]">
+                    <p className="font-semibold text-[#0A0A0A]">
                       {selectedIncident.locationText || 'Landmark pending'}
                     </p>
                     <p className="text-[11px] text-slate-600">
@@ -1048,14 +1048,14 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                   </div>
                   <div>
                     <p className="text-[11px] text-slate-500">Category &amp; Reported Time</p>
-                    <p className="font-semibold text-[#163B2B]">{selectedIncident.category}</p>
+                    <p className="font-semibold text-[#0A0A0A]">{selectedIncident.category}</p>
                     <p className="text-[11px] text-slate-600">
                       {formatDateTime(selectedIncident.createdAt)}
                     </p>
                   </div>
                   <div>
                     <p className="text-[11px] text-slate-500">AI Priority Recommendation</p>
-                    <p className="font-semibold text-[#163B2B]">
+                    <p className="font-semibold text-[#0A0A0A]">
                       {selectedIncident.priorityRecommendation} (
                       {Math.round((selectedIncident.aiAnalysis?.confidence || 0.7) * 100)}% conf.)
                     </p>
@@ -1067,14 +1067,14 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
 
                 {/* Status Progression Form */}
                 <form onSubmit={handleStatusUpdate} className="pt-2 border-t border-slate-100 space-y-3">
-                  <p className="text-xs font-semibold text-[#163B2B]">
+                  <p className="text-xs font-semibold text-[#0A0A0A]">
                     Update Rescue Response Status
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <select
                       value={nextStatus}
                       onChange={(e) => setNextStatus(e.target.value as IncidentStatus)}
-                      className="text-xs border border-emerald-950/20 rounded-md px-3 py-2 bg-white"
+                      className="text-xs border border-zinc-950/20 rounded-md px-3 py-2 bg-white"
                     >
                       {RESPONDER_WORKFLOW_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -1087,44 +1087,44 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                       value={statusNote}
                       onChange={(e) => setStatusNote(e.target.value)}
                       placeholder="Optional status remark / field update"
-                      className="text-xs border border-emerald-950/20 rounded-md px-3 py-2"
+                      className="text-xs border border-zinc-950/20 rounded-md px-3 py-2"
                     />
                   </div>
-                  <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F1F8F2] border border-emerald-950/15 cursor-pointer hover:border-[#15803D] transition-colors">
+                  <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F4F4F5] border border-zinc-950/15 cursor-pointer hover:border-[#18181B] transition-colors">
                     <input
                       type="checkbox"
                       checked={sendSmsAlert}
                       onChange={(e) => setSendSmsAlert(e.target.checked)}
-                      className="mt-0.5 rounded accent-[#15803D]"
+                      className="mt-0.5 rounded accent-[#18181B]"
                     />
                     <div className="text-xs leading-snug">
-                      <span className="font-semibold text-[#163B2B] inline-flex items-center gap-1.5">
-                        <MessageSquare className="w-3.5 h-3.5 text-[#15803D]" />
+                      <span className="font-semibold text-[#0A0A0A] inline-flex items-center gap-1.5">
+                        <MessageSquare className="w-3.5 h-3.5 text-[#18181B]" />
                         Send Alert to Rescue Team (SMS)
                       </span>
                       <p className="text-[11px] text-slate-600 mt-0.5">
                         Target:{' '}
-                        <span className="font-mono font-semibold text-[#166534]">
+                        <span className="font-mono font-semibold text-[#27272A]">
                           {contact?.contactNumber || '9014675584'}
                         </span>
                       </p>
                     </div>
                   </label>
-                  <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F1F8F2] border border-emerald-950/15 cursor-pointer hover:border-[#15803D] transition-colors">
+                  <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F4F4F5] border border-zinc-950/15 cursor-pointer hover:border-[#18181B] transition-colors">
                     <input
                       type="checkbox"
                       checked={sendGmailAlert}
                       onChange={(e) => setSendGmailAlert(e.target.checked)}
-                      className="mt-0.5 rounded accent-[#15803D]"
+                      className="mt-0.5 rounded accent-[#18181B]"
                     />
                     <div className="text-xs leading-snug">
-                      <span className="font-semibold text-[#163B2B] inline-flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#15803D]" />
+                      <span className="font-semibold text-[#0A0A0A] inline-flex items-center gap-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#18181B]" />
                         Send Alert to Rescue Team (Gmail)
                       </span>
                       <p className="text-[11px] text-slate-600 mt-0.5">
                         Target:{' '}
-                        <span className="font-mono font-semibold text-[#166534]">
+                        <span className="font-mono font-semibold text-[#27272A]">
                           {contact?.email || '25eg105p17@anurag.edu.in'}
                         </span>{' '}
                         (confirmation required)
@@ -1134,7 +1134,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                   <button
                     type="submit"
                     disabled={updatingStatus}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {updatingStatus
@@ -1151,11 +1151,11 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               </div>
 
               {/* AI RESCUE ALERT GENERATOR */}
-              <div className="bg-white border border-emerald-950/15 rounded-md p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-950/10">
+              <div className="bg-white border border-zinc-950/15 rounded-md p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-950/10">
                   <div>
-                    <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#15803D]" />
+                    <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#18181B]" />
                       AI Rescue Alert Generator
                     </h3>
                     <p className="text-[11px] text-slate-500">
@@ -1163,7 +1163,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     </p>
                   </div>
                   {alertMode && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F1F8F2] border border-emerald-950/15 text-[#166534]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F4F5] border border-zinc-950/15 text-[#27272A]">
                       {alertMode === 'gemini_live' ? 'GEMINI LIVE' : 'TEMPLATE FALLBACK'}
                     </span>
                   )}
@@ -1174,16 +1174,16 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     onClick={handleGenerateAlert}
                     disabled={generatingAlert}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#163B2B] hover:bg-[#15803D] rounded-md disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0A0A0A] hover:bg-[#18181B] rounded-md disabled:opacity-60"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#86EFAC]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#D4D4D8]" />
                     {generatingAlert ? 'Generating…' : 'Generate AI Alert'}
                   </button>
                   <button
                     type="button"
                     disabled={!alertDraft.trim()}
                     onClick={() => setPreviewOpen((v) => !v)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-[#F1F8F2] disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-[#F4F4F5] disabled:opacity-40"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Preview Message
@@ -1192,7 +1192,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     disabled={!alertDraft.trim()}
                     onClick={handleCopyAlert}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-[#F1F8F2] disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-[#F4F4F5] disabled:opacity-40"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     Copy Message
@@ -1201,7 +1201,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     disabled={loggingAlert}
                     onClick={handleSendSmsFromGenerator}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-40"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     Send SMS
@@ -1210,7 +1210,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     disabled={!alertDraft.trim() || loggingAlert}
                     onClick={handleWhatsAppShare}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-40"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     Share via WhatsApp
@@ -1219,7 +1219,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                     type="button"
                     disabled={loggingAlert || sendingGmail}
                     onClick={handleSendEmail}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#166534] hover:bg-[#163B2B] rounded-md disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#27272A] hover:bg-[#0A0A0A] rounded-md disabled:opacity-40"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     Send via Gmail
@@ -1257,7 +1257,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors ${
                         voiceListening
                           ? 'bg-[#EF4444] text-white border-[#EF4444] hover:bg-[#DC2626]'
-                          : 'bg-white text-[#163B2B] border-emerald-950/20 hover:bg-[#F1F8F2]'
+                          : 'bg-white text-[#0A0A0A] border-zinc-950/20 hover:bg-[#F4F4F5]'
                       }`}
                     >
                       {voiceListening ? (
@@ -1268,7 +1268,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                         </>
                       ) : (
                         <>
-                          <Mic className="w-3.5 h-3.5 text-[#15803D]" />
+                          <Mic className="w-3.5 h-3.5 text-[#18181B]" />
                           Voice Input
                         </>
                       )}
@@ -1303,13 +1303,13 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                       }
                     }}
                     placeholder="Click Voice Input to describe the emergency situation, type manually, or click Generate AI Alert…"
-                    className="w-full p-3 text-xs font-mono bg-[#F1F8F2] border border-emerald-950/20 rounded-md leading-relaxed focus:outline-none focus:border-[#15803D]"
+                    className="w-full p-3 text-xs font-mono bg-[#F4F4F5] border border-zinc-950/20 rounded-md leading-relaxed focus:outline-none focus:border-[#18181B]"
                   />
                 </div>
 
                 {/* Alert Notification History for Selected Incident */}
                 <div className="pt-2 border-t border-slate-100">
-                  <p className="text-xs font-semibold text-[#163B2B] mb-2">
+                  <p className="text-xs font-semibold text-[#0A0A0A] mb-2">
                     Notification History ({selectedAlerts.length} for {selectedIncident.id})
                   </p>
                   {selectedAlerts.length === 0 ? (
@@ -1321,10 +1321,10 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                       {selectedAlerts.map((n) => (
                         <div
                           key={n.id}
-                          className="p-2.5 bg-[#F1F8F2] border border-emerald-950/10 rounded text-[11px]"
+                          className="p-2.5 bg-[#F4F4F5] border border-zinc-950/10 rounded text-[11px]"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-[#163B2B]">
+                            <span className="font-semibold text-[#0A0A0A]">
                               {n.recipientName} · {n.channel.replace('_', ' ')}
                             </span>
                             <span
@@ -1332,7 +1332,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                                 n.deliveryStatus === 'Email Service Not Configured' ||
                                 n.deliveryStatus === 'Gmail Send Failed'
                                   ? 'text-[#C2410C]'
-                                  : 'text-[#15803D]'
+                                  : 'text-[#18181B]'
                               }`}
                             >
                               {n.deliveryStatus}
@@ -1349,9 +1349,9 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               </div>
 
               {/* Incident Timeline History */}
-              <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-                <h3 className="text-xs font-semibold text-[#163B2B] flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                  <Clock className="w-3.5 h-3.5 text-[#15803D]" />
+              <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+                <h3 className="text-xs font-semibold text-[#0A0A0A] flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                  <Clock className="w-3.5 h-3.5 text-[#18181B]" />
                   Status &amp; Verification History
                 </h3>
                 {selectedHistory.length === 0 ? (
@@ -1359,8 +1359,8 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                 ) : (
                   <div className="mt-3 space-y-2.5 max-h-56 overflow-y-auto">
                     {selectedHistory.map((h) => (
-                      <div key={h.id} className="text-xs border-l-2 border-[#86EFAC] pl-3 py-0.5">
-                        <p className="font-semibold text-[#163B2B]">
+                      <div key={h.id} className="text-xs border-l-2 border-[#D4D4D8] pl-3 py-0.5">
+                        <p className="font-semibold text-[#0A0A0A]">
                           {h.previousStatus} → {h.newStatus}
                         </p>
                         <p className="text-slate-600 mt-0.5">{h.note}</p>
@@ -1378,9 +1378,9 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
       </div>
 
       {/* Global Notification Log Table */}
-      <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-        <div className="px-4 py-3 bg-[#F1F8F2] border-b border-emerald-950/10">
-          <h3 className="text-xs font-semibold text-[#163B2B]">
+      <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+        <div className="px-4 py-3 bg-[#F4F4F5] border-b border-zinc-950/10">
+          <h3 className="text-xs font-semibold text-[#0A0A0A]">
             Recent Rescue Alert Notification Log ({alertHistory.length})
           </h3>
         </div>
@@ -1404,7 +1404,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
               <tbody className="divide-y divide-slate-100">
                 {alertHistory.slice(0, 12).map((row) => (
                   <tr key={row.id}>
-                    <td className="py-2.5 px-4 font-mono font-semibold text-[#163B2B]">
+                    <td className="py-2.5 px-4 font-mono font-semibold text-[#0A0A0A]">
                       {row.incidentId}
                     </td>
                     <td className="py-2.5 px-4">{row.recipientName}</td>
@@ -1414,7 +1414,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                         row.deliveryStatus === 'Email Service Not Configured' ||
                         row.deliveryStatus === 'Gmail Send Failed'
                           ? 'text-[#C2410C]'
-                          : 'text-[#15803D]'
+                          : 'text-[#18181B]'
                       }`}
                     >
                       {row.deliveryStatus}
@@ -1439,10 +1439,10 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
           aria-modal="true"
           aria-labelledby="gmail-confirm-title"
         >
-          <div className="bg-white rounded-md border border-emerald-950/15 shadow-xl w-full max-w-lg overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#163B2B] text-white flex items-center justify-between">
+          <div className="bg-white rounded-md border border-zinc-950/15 shadow-xl w-full max-w-lg overflow-hidden">
+            <div className="px-5 py-3.5 bg-[#0A0A0A] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#86EFAC]" />
+                <Mail className="w-4 h-4 text-[#D4D4D8]" />
                 <h3 id="gmail-confirm-title" className="text-sm font-bold">
                   Confirm Gmail Rescue Alert
                 </h3>
@@ -1451,7 +1451,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                 type="button"
                 onClick={() => setPendingGmailConfirm(null)}
                 disabled={sendingGmail}
-                className="text-emerald-100/80 hover:text-white disabled:opacity-50"
+                className="text-zinc-200/80 hover:text-white disabled:opacity-50"
                 aria-label="Close confirmation dialog"
               >
                 <X className="w-4 h-4" />
@@ -1465,22 +1465,22 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                   : `This will send an emergency alert email for ${pendingGmailConfirm.incident.id} through your Gmail account.`}
               </p>
 
-              <div className="bg-[#F1F8F2] border border-emerald-950/10 rounded-md p-3 space-y-1.5">
+              <div className="bg-[#F4F4F5] border border-zinc-950/10 rounded-md p-3 space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500 w-16 shrink-0">To:</span>
-                  <span className="font-mono font-semibold text-[#163B2B]">
+                  <span className="font-mono font-semibold text-[#0A0A0A]">
                     {contact?.email || '25eg105p17@anurag.edu.in'}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-slate-500 w-16 shrink-0">From:</span>
-                  <span className="font-mono text-[#166534]">
+                  <span className="font-mono text-[#27272A]">
                     {gmailEmail && gmailToken ? gmailEmail : 'Not connected yet'}
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="text-slate-500 w-16 shrink-0">Subject:</span>
-                  <span className="font-semibold text-[#1F2937]">
+                  <span className="font-semibold text-[#18181B]">
                     {pendingGmailConfirm.subject}
                   </span>
                 </div>
@@ -1498,7 +1498,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                       prev ? { ...prev, body: e.target.value } : null
                     )
                   }
-                  className="w-full p-2.5 text-[11px] font-mono bg-white border border-emerald-950/20 rounded-md leading-relaxed focus:outline-none focus:border-[#15803D]"
+                  className="w-full p-2.5 text-[11px] font-mono bg-white border border-zinc-950/20 rounded-md leading-relaxed focus:outline-none focus:border-[#18181B]"
                 />
               </div>
 
@@ -1528,7 +1528,7 @@ export function ResponderQueuePage({ initialIncidentId }: ResponderQueuePageProp
                   type="button"
                   onClick={handleConfirmSendGmail}
                   disabled={sendingGmail || !gmailToken || pendingGmailConfirm.body.trim().length < 10}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-50"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   {sendingGmail ? 'Sending via Gmail…' : 'Confirm & Send via Gmail'}

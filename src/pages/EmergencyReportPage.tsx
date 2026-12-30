@@ -513,15 +513,15 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
     const inc = submitted.incident;
     return (
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="bg-white border border-emerald-950/10 rounded-md p-6">
+        <div className="bg-white border border-zinc-950/10 rounded-md p-6">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-6 h-6 text-[#18181B] shrink-0 mt-0.5" />
             <div>
-              <h1 className="text-xl font-semibold text-[#163B2B]">
+              <h1 className="text-xl font-semibold text-[#0A0A0A]">
                 Emergency request submitted — Pending Admin Review
               </h1>
               <p className="text-sm text-slate-600 mt-1">
-                Reference ID: <span className="font-mono font-semibold text-[#163B2B]">{inc.id}</span> · {inc.state || stateName} · Status: <strong>Pending Admin Review</strong> · Verification: {inc.verificationStatus}
+                Reference ID: <span className="font-mono font-semibold text-[#0A0A0A]">{inc.id}</span> · {inc.state || stateName} · Status: <strong>Pending Admin Review</strong> · Verification: {inc.verificationStatus}
               </p>
               <p className="text-xs text-slate-500 mt-1.5">
                 An administrator will verify your request before forwarding it to the Active Incident Queue and coordinating responders.
@@ -529,10 +529,10 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-emerald-950/10 pt-5 text-sm">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-zinc-950/10 pt-5 text-sm">
             <div>
               <p className="text-xs text-slate-500">Emergency Category</p>
-              <p className="font-semibold text-[#163B2B] mt-0.5">{inc.category}</p>
+              <p className="font-semibold text-[#0A0A0A] mt-0.5">{inc.category}</p>
             </div>
             <div>
               <p className="text-xs text-slate-500">AI Priority Recommendation</p>
@@ -563,14 +563,14 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('my-requests')}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#15803D] rounded-md hover:bg-[#166534]"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#27272A]"
             >
               Track in My Emergency Requests
             </button>
             <button
               type="button"
               onClick={() => onNavigate('ai-analysis', { incidentId: inc.id })}
-              className="px-4 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50"
+              className="px-4 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100"
             >
               View AI Analysis Details
             </button>
@@ -588,7 +588,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 setPickedCoords(null);
                 setPreviewResult(null);
               }}
-              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#163B2B]"
+              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#0A0A0A]"
             >
               Submit Another Report
             </button>
@@ -610,11 +610,11 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md p-6 space-y-5"
+          className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md p-6 space-y-5"
         >
           {/* Language & Voice Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div className="flex items-center gap-1 p-1 bg-[#F1F8F2] rounded-md border border-emerald-950/10">
+            <div className="flex items-center gap-1 p-1 bg-[#F4F4F5] rounded-md border border-zinc-950/10">
               {(
                 [
                   { code: 'en', label: 'English' },
@@ -628,8 +628,8 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                   onClick={() => setLanguage(opt.code)}
                   className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                     language === opt.code
-                      ? 'bg-[#15803D] text-white'
-                      : 'text-slate-600 hover:text-[#163B2B]'
+                      ? 'bg-[#18181B] text-white'
+                      : 'text-slate-600 hover:text-[#0A0A0A]'
                   }`}
                 >
                   {opt.label}
@@ -644,10 +644,10 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md border transition-colors disabled:opacity-60 ${
                   listening
                     ? 'bg-[#EF4444] text-white border-[#EF4444]'
-                    : 'bg-white text-[#163B2B] border-emerald-950/20 hover:bg-emerald-50'
+                    : 'bg-white text-[#0A0A0A] border-zinc-950/20 hover:bg-zinc-100'
                 }`}
               >
-                {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-[#15803D]" />}
+                {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-[#18181B]" />}
                 {transcribing
                   ? 'Transcribing…'
                   : listening
@@ -657,7 +657,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <button
                 type="button"
                 onClick={() => applySample(language)}
-                className="text-xs font-semibold text-[#15803D] hover:underline"
+                className="text-xs font-semibold text-[#18181B] hover:underline"
               >
                 Load sample
               </button>
@@ -666,24 +666,24 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
 
           {/* Voice Transcript Review Bar */}
           {(listening || transcribing || voiceDraft || voiceNotice || !speechSupported) && (
-            <div className="p-3.5 rounded-md bg-[#F1F8F2] border border-emerald-950/15 space-y-2 text-xs">
+            <div className="p-3.5 rounded-md bg-[#F4F4F5] border border-zinc-950/15 space-y-2 text-xs">
               {listening && !voiceDraft && (
-                <p className="text-[#15803D] font-medium">
+                <p className="text-[#18181B] font-medium">
                   Microphone connected ({micLabel || 'Active'}). Speak now, then click Stop Listening.
                 </p>
               )}
               {transcribing && (
-                <p className="text-[#166534] font-medium">Transcribing recorded audio…</p>
+                <p className="text-[#27272A] font-medium">Transcribing recorded audio…</p>
               )}
               {voiceDraft ? (
                 <>
-                  <p className="font-semibold text-[#163B2B]">Voice Transcript Preview (confirm before using):</p>
+                  <p className="font-semibold text-[#0A0A0A]">Voice Transcript Preview (confirm before using):</p>
                   <p className="text-slate-700 leading-relaxed">{voiceDraft}</p>
                   <div className="flex items-center gap-2 pt-1">
                     <button
                       type="button"
                       onClick={applyVoiceDraft}
-                      className="px-3 py-1.5 bg-[#15803D] text-white font-semibold rounded"
+                      className="px-3 py-1.5 bg-[#18181B] text-white font-semibold rounded"
                     >
                       Use Transcript in Report
                     </button>
@@ -723,7 +723,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Short summary of the emergency need"
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md focus:outline-none focus:border-[#15803D]"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md focus:outline-none focus:border-[#18181B]"
               />
             </div>
 
@@ -736,7 +736,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                   setStateName(nextState);
                   setDistrictName(STATE_DISTRICTS[nextState]?.[0] || 'Hyderabad');
                 }}
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md bg-white"
               >
                 {ALL_STATES.map((st) => (
                   <option key={st} value={st}>{st}</option>
@@ -749,7 +749,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <select
                 value={districtName}
                 onChange={(e) => setDistrictName(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md bg-white"
               >
                 {(STATE_DISTRICTS[stateName] || ['Hyderabad']).map((d) => (
                   <option key={d} value={d}>{d}</option>
@@ -762,7 +762,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <select
                 value={disasterType}
                 onChange={(e) => setDisasterType(e.target.value as DisasterType)}
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md bg-white"
               >
                 <option value="Flood">Flood</option>
                 <option value="Cyclone">Cyclone</option>
@@ -778,7 +778,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md bg-white"
               >
                 {REGION_OPTIONS.map((r) => (
                   <option key={r} value={r}>{r}</option>
@@ -798,7 +798,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the situation, required assistance, medical needs, and visible landmarks..."
-              className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md focus:outline-none focus:border-[#15803D]"
+              className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md focus:outline-none focus:border-[#18181B]"
             />
           </div>
 
@@ -812,7 +812,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 value={locationText}
                 onChange={(e) => setLocationText(e.target.value)}
                 placeholder="e.g., Near Uppal Depot Main Road"
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md"
               />
             </div>
 
@@ -827,7 +827,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 value={peopleAffected}
                 onChange={(e) => setPeopleAffected(e.target.value)}
                 placeholder="Leave blank if unknown"
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md"
               />
             </div>
           </div>
@@ -840,14 +840,14 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <button
                 type="button"
                 onClick={() => setShowMapPicker((v) => !v)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#18181B] hover:underline"
               >
                 <MapPin className="w-3.5 h-3.5" />
                 {showMapPicker ? 'Hide map picker' : 'Pick on OpenStreetMap'}
               </button>
             </div>
             {pickedCoords && (
-              <div className="flex items-center justify-between px-3 py-1.5 bg-[#F1F8F2] border border-emerald-950/15 rounded text-xs font-mono text-slate-700 mb-2">
+              <div className="flex items-center justify-between px-3 py-1.5 bg-[#F4F4F5] border border-zinc-950/15 rounded text-xs font-mono text-slate-700 mb-2">
                 <span>Lat: {pickedCoords.lat} · Lng: {pickedCoords.lng}</span>
                 <button type="button" onClick={() => setPickedCoords(null)} className="text-slate-500 hover:text-red-600 font-sans">
                   Clear
@@ -876,7 +876,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               <select
                 value={requestedCategory}
                 onChange={(e) => setRequestedCategory(e.target.value as EmergencyCategory | '')}
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md bg-white"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md bg-white"
               >
                 <option value="">Auto-detect via AI</option>
                 {ALL_EMERGENCY_CATEGORIES.map((c) => (
@@ -893,7 +893,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 value={reporterPhone}
                 onChange={(e) => setReporterPhone(e.target.value)}
                 placeholder="e.g., +91 98480 00000"
-                className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md"
+                className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md"
               />
             </div>
           </div>
@@ -907,7 +907,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               value={contactNote}
               onChange={(e) => setContactNote(e.target.value)}
               placeholder="e.g., Floor level, boat access, alternate contact"
-              className="w-full px-3 py-2 text-sm border border-emerald-950/15 rounded-md"
+              className="w-full px-3 py-2 text-sm border border-zinc-950/15 rounded-md"
             />
           </div>
 
@@ -916,14 +916,14 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               Attach Photograph (Optional · PNG, JPEG, or WebP up to 1.5 MB)
             </label>
             {photoDataUrl ? (
-              <div className="flex items-start gap-3 p-3 bg-[#F1F8F2] border border-emerald-950/15 rounded-md">
+              <div className="flex items-start gap-3 p-3 bg-[#F4F4F5] border border-zinc-950/15 rounded-md">
                 <img
                   src={photoDataUrl}
                   alt="Attached emergency preview"
-                  className="w-24 h-20 object-cover rounded border border-emerald-950/10"
+                  className="w-24 h-20 object-cover rounded border border-zinc-950/10"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-[#163B2B] truncate">{photoName || 'Attached photo'}</p>
+                  <p className="text-xs font-medium text-[#0A0A0A] truncate">{photoName || 'Attached photo'}</p>
                   <p className="text-[11px] text-slate-500 mt-0.5">
                     Visible only to reviewing administrators and authorised responders.
                   </p>
@@ -941,8 +941,8 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 </div>
               </div>
             ) : (
-              <label className="flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-emerald-950/25 rounded-md bg-[#F1F8F2]/60 hover:bg-[#F1F8F2] cursor-pointer text-xs font-medium text-[#163B2B]">
-                <ImagePlus className="w-4 h-4 text-[#15803D]" />
+              <label className="flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-zinc-950/25 rounded-md bg-[#F4F4F5]/60 hover:bg-[#F4F4F5] cursor-pointer text-xs font-medium text-[#0A0A0A]">
+                <ImagePlus className="w-4 h-4 text-[#18181B]" />
                 <span>Upload photo from device</span>
                 <input
                   type="file"
@@ -981,7 +981,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               checked={saveOfflineMode || !isOnline}
               disabled={!isOnline}
               onChange={(e) => setSaveOfflineMode(e.target.checked)}
-              className="rounded accent-[#15803D]"
+              className="rounded accent-[#18181B]"
             />
             <WifiOff className="w-3.5 h-3.5 text-[#C2410C]" />
             <span>
@@ -996,15 +996,15 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
               type="button"
               disabled={previewLoading || !isOnline}
               onClick={handlePreviewAI}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50 disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100 disabled:opacity-60"
             >
-              <Sparkles className="w-4 h-4 text-[#15803D]" />
+              <Sparkles className="w-4 h-4 text-[#18181B]" />
               {previewLoading ? 'Analysing…' : 'Preview AI Analysis'}
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#15803D] rounded-md hover:bg-[#166534] disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#27272A] disabled:opacity-60"
             >
               <Send className="w-4 h-4" />
               {submitting
@@ -1018,9 +1018,9 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
 
         {/* Right Column: AI Pre-Analysis + Offline Queue */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white border border-emerald-950/10 rounded-md p-6">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-emerald-950/10">
-              <h2 className="text-sm font-semibold text-[#163B2B]">AI Triage Preview</h2>
+          <div className="bg-white border border-zinc-950/10 rounded-md p-6">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-950/10">
+              <h2 className="text-sm font-semibold text-[#0A0A0A]">AI Triage Preview</h2>
               <span className="text-[11px] font-mono text-slate-500">
                 {previewResult
                   ? previewResult.analysis_mode === 'gemini_live'
@@ -1039,7 +1039,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 <div className="grid grid-cols-2 gap-3 pb-3 border-b border-slate-100">
                   <div>
                     <p className="text-xs text-slate-500">Category Rec.</p>
-                    <p className="font-semibold text-[#163B2B] mt-0.5">{previewResult.category}</p>
+                    <p className="font-semibold text-[#0A0A0A] mt-0.5">{previewResult.category}</p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Priority Rec.</p>
@@ -1055,7 +1055,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Confidence</p>
-                    <p className="font-mono text-xs text-[#15803D] mt-0.5 tabular-nums">
+                    <p className="font-mono text-xs text-[#18181B] mt-0.5 tabular-nums">
                       {Math.round(previewResult.confidence * 100)}%
                     </p>
                   </div>
@@ -1076,9 +1076,9 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
           </div>
 
           {/* Offline Emergency Queue Panel */}
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
                 <WifiOff className="w-4 h-4 text-[#C2410C]" />
                 Offline Sync Queue ({offlineQueue.length})
               </h2>
@@ -1087,7 +1087,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                   type="button"
                   onClick={handleManualSync}
                   disabled={!isOnline || syncingQueue}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D] hover:underline disabled:opacity-50"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#18181B] hover:underline disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${syncingQueue ? 'animate-spin' : ''}`} />
                   Sync Now
@@ -1104,7 +1104,7 @@ export function EmergencyReportPage({ onNavigate }: EmergencyReportPageProps) {
                 {offlineQueue.map((item) => (
                   <div key={item.clientRequestId} className="py-2.5 flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#1F2937] truncate">{item.title}</p>
+                      <p className="font-semibold text-[#18181B] truncate">{item.title}</p>
                       <p className="text-[11px] text-slate-500 font-mono">
                         {item.syncStatus.toUpperCase()} · {formatDateTime(item.originalTimestamp)}
                       </p>

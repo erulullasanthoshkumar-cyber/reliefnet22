@@ -153,7 +153,7 @@ export function DashboardLayout({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#163B2B] text-white">
+    <div className="flex flex-col h-full bg-[#0A0A0A] text-white">
       <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
         <button
           type="button"
@@ -163,14 +163,14 @@ export function DashboardLayout({
           <span className="text-base font-bold tracking-tight text-white whitespace-nowrap leading-tight">
             ReliefNet AI
           </span>
-          <span className="text-[10px] text-[#86EFAC] tracking-wide whitespace-nowrap leading-tight">
+          <span className="text-[10px] text-[#D4D4D8] tracking-wide whitespace-nowrap leading-tight">
             National Command
           </span>
         </button>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden p-1.5 text-emerald-100 hover:text-white"
+          className="lg:hidden p-1.5 text-zinc-200 hover:text-white"
           aria-label="Close navigation menu"
         >
           <X className="w-5 h-5" />
@@ -183,7 +183,7 @@ export function DashboardLayout({
           if (visibleItems.length === 0) return null;
           return (
             <div key={group.label}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200/60">
+              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-300/60">
                 {group.label}
               </p>
               <div className="space-y-0.5">
@@ -197,11 +197,11 @@ export function DashboardLayout({
                       onClick={() => handleNav(item.id)}
                       className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
                         active
-                          ? 'bg-[#15803D] text-white shadow-sm'
-                          : 'text-emerald-50/80 hover:bg-white/10 hover:text-white'
+                          ? 'bg-[#18181B] text-white shadow-sm'
+                          : 'text-zinc-100/80 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#86EFAC]' : ''}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D4D4D8]' : ''}`} />
                       <span className="truncate">{item.label}</span>
                     </button>
                   );
@@ -214,10 +214,10 @@ export function DashboardLayout({
 
       <div className="p-4 border-t border-white/10 shrink-0">
         <div className="flex items-center gap-2.5">
-          <UserCircle className="w-8 h-8 text-[#86EFAC] shrink-0" />
+          <UserCircle className="w-8 h-8 text-[#D4D4D8] shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-white truncate">{user.name}</p>
-            <p className="text-xs text-emerald-200/75 truncate">{getRoleLabel(user.role)}</p>
+            <p className="text-xs text-zinc-300/75 truncate">{getRoleLabel(user.role)}</p>
           </div>
         </div>
         <button
@@ -226,7 +226,7 @@ export function DashboardLayout({
             logout();
             onExitToLanding();
           }}
-          className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-emerald-50 bg-white/10 hover:bg-white/15 rounded-md transition-colors"
+          className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-zinc-100 bg-white/10 hover:bg-white/15 rounded-md transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
           Sign Out
@@ -236,7 +236,7 @@ export function DashboardLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F1F8F2] flex">
+    <div className="min-h-screen bg-[#F4F4F5] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 fixed inset-y-0 left-0 z-30">
         {sidebarContent}
@@ -247,7 +247,7 @@ export function DashboardLayout({
         <div className="fixed inset-0 z-[1050] lg:hidden flex">
           <div className="w-64 h-full shadow-2xl">{sidebarContent}</div>
           <div
-            className="flex-1 bg-[#163B2B]/60"
+            className="flex-1 bg-[#0A0A0A]/60"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -256,12 +256,12 @@ export function DashboardLayout({
 
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-emerald-950/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-16 bg-white border-b border-zinc-950/10 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-[#163B2B]"
+              className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-[#0A0A0A]"
               aria-label="Open navigation menu"
             >
               <Menu className="w-5 h-5" />
@@ -269,7 +269,7 @@ export function DashboardLayout({
             <div className="flex items-center gap-2 text-sm min-w-0">
               <span className="hidden sm:inline text-slate-400">ReliefNet</span>
               <span className="hidden sm:inline text-slate-300">/</span>
-              <span className="font-semibold text-[#1F2937] truncate">
+              <span className="font-semibold text-[#18181B] truncate">
                 {ROUTE_TITLES[activeRoute]}
               </span>
             </div>
@@ -283,7 +283,7 @@ export function DashboardLayout({
                 className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border whitespace-nowrap ${
                   !isOnline
                     ? 'bg-orange-50 border-orange-200 text-[#C2410C]'
-                    : 'bg-emerald-50 border-emerald-200 text-[#166534]'
+                    : 'bg-zinc-100 border-zinc-300 text-[#27272A]'
                 }`}
                 title="View offline emergency report queue"
               >
@@ -303,7 +303,7 @@ export function DashboardLayout({
               title={wsConnected ? 'WebSocket live sync connected' : 'Reconnecting live sync'}
             >
               <Activity
-                className={`w-3.5 h-3.5 ${wsConnected ? 'text-[#15803D]' : 'text-slate-400'}`}
+                className={`w-3.5 h-3.5 ${wsConnected ? 'text-[#18181B]' : 'text-slate-400'}`}
               />
               {wsConnected ? 'Live sync' : 'Connecting'}
             </span>
@@ -312,7 +312,7 @@ export function DashboardLayout({
                 type="button"
                 onClick={() => setNotifOpen((v) => !v)}
                 aria-label="Notifications"
-                className="relative p-2 rounded-md border border-emerald-950/15 text-[#163B2B] hover:bg-[#F1F8F2] transition-colors"
+                className="relative p-2 rounded-md border border-zinc-950/15 text-[#0A0A0A] hover:bg-[#F4F4F5] transition-colors"
               >
                 <Bell className="w-4 h-4" />
                 {unreadNotificationCount > 0 && (
@@ -328,16 +328,16 @@ export function DashboardLayout({
                     onClick={() => setNotifOpen(false)}
                     aria-hidden="true"
                   />
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-emerald-950/15 rounded-md shadow-xl z-40 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-emerald-950/10 flex items-center justify-between bg-[#F1F8F2]">
-                      <span className="text-xs font-semibold text-[#163B2B]">
+                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-zinc-950/15 rounded-md shadow-xl z-40 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-zinc-950/10 flex items-center justify-between bg-[#F4F4F5]">
+                      <span className="text-xs font-semibold text-[#0A0A0A]">
                         Notifications ({unreadNotificationCount} unread)
                       </span>
                       {unreadNotificationCount > 0 && (
                         <button
                           type="button"
                           onClick={() => void markAllNotificationsRead()}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#15803D] hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#18181B] hover:underline"
                         >
                           <CheckCheck className="w-3.5 h-3.5" />
                           Mark all read
@@ -364,14 +364,14 @@ export function DashboardLayout({
                                 else if (user.role === 'ngo') onNavigate('ngo-dashboard');
                                 else if (n.type === 'submitted') onNavigate('admin');
                               }}
-                              className={`w-full text-left px-4 py-3 hover:bg-[#F1F8F2]/70 transition-colors ${
-                                unread ? 'bg-emerald-50/60' : 'bg-white'
+                              className={`w-full text-left px-4 py-3 hover:bg-[#F4F4F5]/70 transition-colors ${
+                                unread ? 'bg-zinc-100/60' : 'bg-white'
                               }`}
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <p className="text-xs font-semibold text-[#163B2B] leading-snug">
+                                <p className="text-xs font-semibold text-[#0A0A0A] leading-snug">
                                   {unread && (
-                                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#15803D] mr-1.5 align-middle" />
+                                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#18181B] mr-1.5 align-middle" />
                                   )}
                                   {n.title}
                                 </p>
@@ -394,7 +394,7 @@ export function DashboardLayout({
             <button
               type="button"
               onClick={() => onNavigate('report')}
-              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md transition-colors whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md transition-colors whitespace-nowrap shrink-0"
             >
               Report Emergency
             </button>

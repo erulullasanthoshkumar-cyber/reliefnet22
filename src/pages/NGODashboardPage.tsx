@@ -167,9 +167,9 @@ export function NGODashboardPage() {
 
   if (user?.role !== 'ngo' && user?.role !== 'admin') {
     return (
-      <div className="bg-white border border-emerald-950/10 rounded-md p-8 text-center">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-8 text-center">
         <HandHeart className="w-8 h-8 text-slate-400 mx-auto" />
-        <h2 className="text-base font-semibold text-[#163B2B] mt-3">
+        <h2 className="text-base font-semibold text-[#0A0A0A] mt-3">
           NGO or Administrator access required
         </h2>
         <p className="text-sm text-slate-500 mt-1">
@@ -257,15 +257,15 @@ export function NGODashboardPage() {
         subtitle={`${user.organization} · Resources, volunteers, and regional overview.`}
       />
 
-      <div className="p-3.5 rounded-md bg-[#F1F8F2] border border-emerald-950/15 flex items-start gap-2.5 text-xs text-[#163B2B]">
-        <Lock className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+      <div className="p-3.5 rounded-md bg-[#F4F4F5] border border-zinc-950/15 flex items-start gap-2.5 text-xs text-[#0A0A0A]">
+        <Lock className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
         <span>
           <strong>Role Access Safeguard:</strong> NGOs have full operational visibility of approved incidents, shortages, alerts, and analytics. Confidential citizen phone numbers are automatically redacted, and approval/rejection/deletion of citizen requests remains strictly restricted to Administrators.
         </span>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-emerald-950/10 rounded-md">
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-zinc-950/10 rounded-md">
         {(
           [
             { id: 'overview', label: 'Overview & Alerts' },
@@ -281,7 +281,7 @@ export function NGODashboardPage() {
             type="button"
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors ${
-              tab === t.id ? 'bg-white text-[#163B2B] shadow-sm' : 'text-slate-600 hover:text-[#163B2B]'
+              tab === t.id ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
             }`}
           >
             {t.label}
@@ -292,7 +292,7 @@ export function NGODashboardPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-28 bg-white border border-emerald-950/10 rounded-md animate-pulse" />
+            <div key={n} className="h-28 bg-white border border-zinc-950/10 rounded-md animate-pulse" />
           ))}
         </div>
       ) : (
@@ -326,8 +326,8 @@ export function NGODashboardPage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* AI Situation Summary */}
-                <div className="lg:col-span-7 bg-[#163B2B] text-white rounded-md p-5 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-[#86EFAC]">
+                <div className="lg:col-span-7 bg-[#0A0A0A] text-white rounded-md p-5 space-y-3">
+                  <div className="flex items-center justify-between text-xs text-[#D4D4D8]">
                     <span className="inline-flex items-center gap-1.5 font-semibold">
                       <BrainCircuit className="w-4 h-4" />
                       AI Situation Summary (Approved Operational Data)
@@ -336,14 +336,14 @@ export function NGODashboardPage() {
                       {aiSummary?.mode === 'gemini_live' ? 'GEMINI LIVE' : 'GROUNDED LOCAL'}
                     </span>
                   </div>
-                  <p className="text-sm text-emerald-50/90 leading-relaxed">
+                  <p className="text-sm text-zinc-100/90 leading-relaxed">
                     {aiSummary?.executiveSummary || 'Operational summary unavailable right now.'}
                   </p>
                   {shortages.length > 0 && (
                     <div className="pt-3 border-t border-white/15 space-y-1.5 text-xs">
-                      <p className="font-semibold text-[#86EFAC]">Current Resource Shortages:</p>
+                      <p className="font-semibold text-[#D4D4D8]">Current Resource Shortages:</p>
                       {shortages.map((s) => (
-                        <div key={s.category} className="flex items-center justify-between text-emerald-100/90">
+                        <div key={s.category} className="flex items-center justify-between text-zinc-200/90">
                           <span>{s.category} ({s.affectedRegions.join(', ')})</span>
                           <span className="font-mono text-orange-300">Deficit: {s.deficitUnits}</span>
                         </div>
@@ -358,8 +358,8 @@ export function NGODashboardPage() {
                 </div>
 
                 {/* Active Alerts */}
-                <div className="lg:col-span-5 bg-white border border-emerald-950/10 rounded-md p-5">
-                  <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2 pb-3 border-b border-slate-100">
+                <div className="lg:col-span-5 bg-white border border-zinc-950/10 rounded-md p-5">
+                  <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2 pb-3 border-b border-slate-100">
                     <AlertTriangle className="w-4 h-4 text-[#F97316]" />
                     Approved Disaster Alerts ({alerts.length})
                   </h3>
@@ -370,7 +370,7 @@ export function NGODashboardPage() {
                           <span className="font-semibold text-[#C2410C]">{a.severity} · {a.region}</span>
                           <span>{formatRelativeTime(a.issuedAt)}</span>
                         </div>
-                        <p className="font-semibold text-[#163B2B] mt-0.5">{a.title}</p>
+                        <p className="font-semibold text-[#0A0A0A] mt-0.5">{a.title}</p>
                         <p className="text-slate-600 mt-0.5">{a.message}</p>
                       </div>
                     ))}
@@ -379,10 +379,10 @@ export function NGODashboardPage() {
               </div>
 
               {/* Operational Map Preview */}
-              <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-                <div className="px-5 py-3 border-b border-emerald-950/10 flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#15803D]" />
-                  <h3 className="text-sm font-semibold text-[#163B2B]">
+              <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+                <div className="px-5 py-3 border-b border-zinc-950/10 flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#18181B]" />
+                  <h3 className="text-sm font-semibold text-[#0A0A0A]">
                     Live Approved Incidents, Relief Centres &amp; Resource Locations
                   </h3>
                 </div>
@@ -401,7 +401,7 @@ export function NGODashboardPage() {
 
           {tab === 'incidents' && (
             <div className="space-y-4">
-              <div className="bg-white border border-emerald-950/10 rounded-md p-4 flex flex-col sm:flex-row gap-3">
+              <div className="bg-white border border-zinc-950/10 rounded-md p-4 flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
@@ -409,13 +409,13 @@ export function NGODashboardPage() {
                     value={incidentSearch}
                     onChange={(e) => setIncidentSearch(e.target.value)}
                     placeholder="Search approved incidents by ID, category, or location..."
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md"
                   />
                 </div>
                 <select
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value)}
-                  className="text-xs border border-emerald-950/15 rounded-md px-3 py-2 bg-white"
+                  className="text-xs border border-zinc-950/15 rounded-md px-3 py-2 bg-white"
                 >
                   <option value="ALL">All Priorities</option>
                   <option value="CRITICAL">Critical</option>
@@ -425,9 +425,9 @@ export function NGODashboardPage() {
                 </select>
               </div>
 
-              <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-                <div className="px-4 py-2.5 bg-[#F1F8F2] border-b border-emerald-950/10 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#163B2B]">
+              <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+                <div className="px-4 py-2.5 bg-[#F4F4F5] border-b border-zinc-950/10 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#0A0A0A]">
                     Administrator-Approved Relief Requirements (Read-Only)
                   </span>
                   <span className="text-[11px] text-slate-500">Phone numbers redacted for privacy</span>
@@ -454,16 +454,16 @@ export function NGODashboardPage() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {filteredIncidents.map((inc) => (
-                          <tr key={inc.id} className="hover:bg-[#F1F8F2]/50">
+                          <tr key={inc.id} className="hover:bg-[#F4F4F5]/50">
                             <td className="py-3 px-4 max-w-xs">
-                              <span className="font-mono font-bold text-[#163B2B]">{inc.id}</span>
-                              <p className="font-medium text-[#1F2937] mt-0.5">{inc.title}</p>
+                              <span className="font-mono font-bold text-[#0A0A0A]">{inc.id}</span>
+                              <p className="font-medium text-[#18181B] mt-0.5">{inc.title}</p>
                               <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">
                                 {inc.description}
                               </p>
                             </td>
                             <td className="py-3 px-4">
-                              <p className="font-semibold text-[#166534]">{inc.category}</p>
+                              <p className="font-semibold text-[#27272A]">{inc.category}</p>
                               <p className="text-slate-600">{inc.locationText || inc.region}</p>
                               <p className="text-[11px] text-slate-400">
                                 Contact: Restricted to Admin/Responders
@@ -494,14 +494,14 @@ export function NGODashboardPage() {
           {tab === 'resources' && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2">
-                  <Boxes className="w-4 h-4 text-[#15803D]" />
+                <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2">
+                  <Boxes className="w-4 h-4 text-[#18181B]" />
                   Relief Resource Inventory &amp; Assigned Activities
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowAddRes((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Register Resource
@@ -511,21 +511,21 @@ export function NGODashboardPage() {
               {showAddRes && (
                 <form
                   onSubmit={handleRegisterResource}
-                  className="bg-white border border-emerald-950/15 rounded-md p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
+                  className="bg-white border border-zinc-950/15 rounded-md p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
                 >
                   <input
                     required
                     placeholder="Resource name"
                     value={resForm.name}
                     onChange={(e) => setResForm({ ...resForm, name: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <select
                     value={resForm.category}
                     onChange={(e) =>
                       setResForm({ ...resForm, category: e.target.value as ResourceCategory })
                     }
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                   >
                     {ALL_RESOURCE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -538,14 +538,14 @@ export function NGODashboardPage() {
                       required
                       value={resForm.quantity}
                       onChange={(e) => setResForm({ ...resForm, quantity: Number(e.target.value) })}
-                      className="w-24 px-3 py-2 border border-emerald-950/20 rounded-md"
+                      className="w-24 px-3 py-2 border border-zinc-950/20 rounded-md"
                     />
                     <input
                       required
                       placeholder="Unit"
                       value={resForm.unit}
                       onChange={(e) => setResForm({ ...resForm, unit: e.target.value })}
-                      className="flex-1 px-3 py-2 border border-emerald-950/20 rounded-md"
+                      className="flex-1 px-3 py-2 border border-zinc-950/20 rounded-md"
                     />
                   </div>
                   <input
@@ -553,12 +553,12 @@ export function NGODashboardPage() {
                     placeholder="Storage / distribution location"
                     value={resForm.locationText}
                     onChange={(e) => setResForm({ ...resForm, locationText: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <select
                     value={resForm.region}
                     onChange={(e) => setResForm({ ...resForm, region: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                   >
                     {REGION_OPTIONS.map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -566,7 +566,7 @@ export function NGODashboardPage() {
                   </select>
                   <button
                     type="submit"
-                    className="px-4 py-2 font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md"
+                    className="px-4 py-2 font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md"
                   >
                     Save Resource
                   </button>
@@ -574,8 +574,8 @@ export function NGODashboardPage() {
               )}
 
               {/* Assigned Relief Activities (NGO can update activity status) */}
-              <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-                <div className="px-4 py-2.5 bg-[#F1F8F2] border-b border-emerald-950/10 text-xs font-semibold text-[#163B2B]">
+              <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+                <div className="px-4 py-2.5 bg-[#F4F4F5] border-b border-zinc-950/10 text-xs font-semibold text-[#0A0A0A]">
                   Assigned Relief Activities ({assignments.length})
                 </div>
                 {assignments.length === 0 ? (
@@ -595,7 +595,7 @@ export function NGODashboardPage() {
                         {assignments.map((a) => (
                           <tr key={a.id}>
                             <td className="py-2.5 px-4">
-                              <span className="font-mono font-semibold text-[#163B2B]">
+                              <span className="font-mono font-semibold text-[#0A0A0A]">
                                 {a.incidentId}
                               </span>
                               <p className="text-slate-600">{a.incidentTitle}</p>
@@ -611,7 +611,7 @@ export function NGODashboardPage() {
                                     e.target.value as Assignment['assignmentStatus']
                                   )
                                 }
-                                className="px-2 py-1 text-xs border border-emerald-950/20 rounded bg-white"
+                                className="px-2 py-1 text-xs border border-zinc-950/20 rounded bg-white"
                               >
                                 <option value="Confirmed">Confirmed</option>
                                 <option value="En Route">En Route</option>
@@ -633,13 +633,13 @@ export function NGODashboardPage() {
                 {centers.map((c) => (
                   <div
                     key={c.id}
-                    className="bg-white border border-emerald-950/10 rounded-md p-4 text-xs space-y-1.5"
+                    className="bg-white border border-zinc-950/10 rounded-md p-4 text-xs space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#166534]">{c.type}</span>
+                      <span className="font-semibold text-[#27272A]">{c.type}</span>
                       <span className="font-mono text-[11px] text-slate-500">{c.status}</span>
                     </div>
-                    <p className="text-sm font-bold text-[#163B2B]">{c.name}</p>
+                    <p className="text-sm font-bold text-[#0A0A0A]">{c.name}</p>
                     <p className="text-slate-600">{c.region}</p>
                     <p className="font-mono text-[11px] text-slate-500">
                       Occupancy: {c.occupancy} / {c.capacity} · {c.contact}
@@ -653,14 +653,14 @@ export function NGODashboardPage() {
           {tab === 'volunteers' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#15803D]" />
+                <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2">
+                  <Users className="w-4 h-4 text-[#18181B]" />
                   NGO Volunteer Roster ({volunteers.length})
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowAddVol((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Register Volunteer
@@ -670,14 +670,14 @@ export function NGODashboardPage() {
               {showAddVol && (
                 <form
                   onSubmit={handleRegisterVolunteer}
-                  className="bg-white border border-emerald-950/15 rounded-md p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
+                  className="bg-white border border-zinc-950/15 rounded-md p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
                 >
                   <input
                     required
                     placeholder="Full name"
                     value={volForm.name}
                     onChange={(e) => setVolForm({ ...volForm, name: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <input
                     required
@@ -685,26 +685,26 @@ export function NGODashboardPage() {
                     placeholder="Email address"
                     value={volForm.email}
                     onChange={(e) => setVolForm({ ...volForm, email: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <input
                     required
                     placeholder="Phone (demo)"
                     value={volForm.phone}
                     onChange={(e) => setVolForm({ ...volForm, phone: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <input
                     required
                     placeholder="Skills (e.g., First Aid, Boat Ops)"
                     value={volForm.skills}
                     onChange={(e) => setVolForm({ ...volForm, skills: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md"
                   />
                   <select
                     value={volForm.region}
                     onChange={(e) => setVolForm({ ...volForm, region: e.target.value })}
-                    className="px-3 py-2 border border-emerald-950/20 rounded-md bg-white"
+                    className="px-3 py-2 border border-zinc-950/20 rounded-md bg-white"
                   >
                     {REGION_OPTIONS.map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -712,18 +712,18 @@ export function NGODashboardPage() {
                   </select>
                   <button
                     type="submit"
-                    className="px-4 py-2 font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md"
+                    className="px-4 py-2 font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md"
                   >
                     Save Volunteer
                   </button>
                 </form>
               )}
 
-              <div className="bg-white border border-emerald-950/10 rounded-md overflow-hidden">
+              <div className="bg-white border border-zinc-950/10 rounded-md overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-[11px] text-slate-600">
+                      <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-[11px] text-slate-600">
                         <th className="py-2.5 px-4">Volunteer</th>
                         <th className="py-2.5 px-4">Skills</th>
                         <th className="py-2.5 px-4">Zone</th>
@@ -735,7 +735,7 @@ export function NGODashboardPage() {
                       {volunteers.map((v) => (
                         <tr key={v.id}>
                           <td className="py-3 px-4">
-                            <p className="font-semibold text-[#163B2B]">{v.name}</p>
+                            <p className="font-semibold text-[#0A0A0A]">{v.name}</p>
                             <p className="text-[11px] text-slate-500 font-mono">{v.email} · {v.phone}</p>
                           </td>
                           <td className="py-3 px-4 text-slate-700">{v.skills}</td>
@@ -747,7 +747,7 @@ export function NGODashboardPage() {
                               onChange={(e) =>
                                 handleVolunteerStatus(v.id, e.target.value as Volunteer['status'])
                               }
-                              className="px-2 py-1 text-xs border border-emerald-950/20 rounded bg-white"
+                              className="px-2 py-1 text-xs border border-zinc-950/20 rounded bg-white"
                             >
                               <option value="Available">Available</option>
                               <option value="Deployed">Deployed</option>
@@ -771,9 +771,9 @@ export function NGODashboardPage() {
             <div className="space-y-6">
               <DecisionSupportNote text="Summary of approved requests and active NGO supply capacity." />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-                  <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2 mb-4">
-                    <BarChart3 className="w-4 h-4 text-[#15803D]" />
+                <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+                  <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2 mb-4">
+                    <BarChart3 className="w-4 h-4 text-[#18181B]" />
                     Incidents by Region
                   </h3>
                   <div className="h-[260px]">
@@ -782,16 +782,16 @@ export function NGODashboardPage() {
                         <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
                         <YAxis type="category" dataKey="region" width={120} tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="count" name="Total" fill="#15803D" radius={[0, 4, 4, 0]} />
-                        <Bar dataKey="resolved" name="Resolved" fill="#86EFAC" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="count" name="Total" fill="#18181B" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="resolved" name="Resolved" fill="#D4D4D8" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
-                <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-                  <h3 className="text-sm font-bold text-[#163B2B] flex items-center gap-2 mb-4">
-                    <Boxes className="w-4 h-4 text-[#15803D]" />
+                <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+                  <h3 className="text-sm font-bold text-[#0A0A0A] flex items-center gap-2 mb-4">
+                    <Boxes className="w-4 h-4 text-[#18181B]" />
                     Available vs Deployed Resource Units
                   </h3>
                   <div className="h-[260px]">
@@ -800,7 +800,7 @@ export function NGODashboardPage() {
                         <XAxis dataKey="category" tick={{ fontSize: 10 }} />
                         <YAxis tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="available" name="Available" fill="#15803D" radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="available" name="Available" fill="#18181B" radius={[3, 3, 0, 0]} />
                         <Bar dataKey="deployed" name="Deployed" fill="#F97316" radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>

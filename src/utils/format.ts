@@ -117,7 +117,7 @@ export function getStatusMeta(status: IncidentStatus): { textColor: string; mark
     case 'Rescue Team Notified':
       return { textColor: 'text-[#C2410C]', markerColor: 'bg-[#F97316]' };
     case 'Assigned':
-      return { textColor: 'text-[#163B2B]', markerColor: 'bg-[#163B2B]' };
+      return { textColor: 'text-[#0A0A0A]', markerColor: 'bg-[#0A0A0A]' };
     case 'Verified':
       return { textColor: 'text-[#15803D]', markerColor: 'bg-[#22C55E]' };
     case 'Rejected':
@@ -254,7 +254,7 @@ export function getMissionStatusMeta(status: MissionStatus): { textColor: string
     case 'En Route':
       return { textColor: 'text-[#A16207]', markerColor: 'bg-[#EAB308]' };
     case 'Acknowledged':
-      return { textColor: 'text-[#166534]', markerColor: 'bg-[#86EFAC]' };
+      return { textColor: 'text-[#18181B]', markerColor: 'bg-[#71717A]' };
     case 'Assigned':
     default:
       return { textColor: 'text-slate-700', markerColor: 'bg-slate-400' };

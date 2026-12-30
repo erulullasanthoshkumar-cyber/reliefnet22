@@ -65,7 +65,7 @@ export function ProfilePage() {
           onSubmit={handleSaveProfile}
           className="lg:col-span-7 bg-white border border-slate-200 rounded-md p-6 space-y-4 text-sm"
         >
-          <h2 className="text-sm font-semibold text-[#101B2D] pb-3 border-b border-slate-100">
+          <h2 className="text-sm font-semibold text-[#0A0A0A] pb-3 border-b border-slate-100">
             Personal &amp; Regional Preferences
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -139,7 +139,7 @@ export function ProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D] disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B] disabled:opacity-60"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Save Preferences'}
@@ -151,7 +151,7 @@ export function ProfilePage() {
           onSubmit={handleChangePassword}
           className="lg:col-span-5 bg-white border border-slate-200 rounded-md p-6 space-y-4 text-sm"
         >
-          <h2 className="text-sm font-semibold text-[#101B2D] pb-3 border-b border-slate-100 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-[#0A0A0A] pb-3 border-b border-slate-100 flex items-center gap-2">
             <Lock className="w-4 h-4 text-slate-500" />
             Update Password
           </h2>
@@ -180,7 +180,7 @@ export function ProfilePage() {
           <button
             type="submit"
             disabled={pwSaving}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#172B4D] rounded-md hover:bg-[#101B2D] disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#0A0A0A] disabled:opacity-60"
           >
             {pwSaving ? 'Updating...' : 'Change Password'}
           </button>

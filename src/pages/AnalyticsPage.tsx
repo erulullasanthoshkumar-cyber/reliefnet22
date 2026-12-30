@@ -83,7 +83,7 @@ export function AnalyticsPage() {
               type="button"
               disabled={exporting}
               onClick={handleExport}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D] disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B] disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
               {exporting ? 'Exporting...' : 'Export CSV Report'}
@@ -114,7 +114,7 @@ export function AnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Chart 1: Reports by Category */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 1. Emergency reports by category
               </h2>
               <p className="text-xs text-slate-500 mb-4">Count of all recorded incidents per primary triage category</p>
@@ -125,7 +125,7 @@ export function AnalyticsPage() {
                     <XAxis dataKey="category" tick={{ fontSize: 10, fill: '#475569' }} interval={0} angle={-18} textAnchor="end" height={54} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
                     <Tooltip />
-                    <Bar dataKey="count" name="Reports" fill="#172B4D" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="count" name="Reports" fill="#18181B" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -133,7 +133,7 @@ export function AnalyticsPage() {
 
             {/* Chart 2: Incidents over time */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 2. Incidents over time
               </h2>
               <p className="text-xs text-slate-500 mb-4">Cumulative reported, active, and resolved trend (illustrative timeline)</p>
@@ -145,7 +145,7 @@ export function AnalyticsPage() {
                     <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Area type="monotone" dataKey="reported" name="Reported" stroke="#101B2D" fill="#101B2D" fillOpacity={0.12} />
+                    <Area type="monotone" dataKey="reported" name="Reported" stroke="#0A0A0A" fill="#0A0A0A" fillOpacity={0.12} />
                     <Area type="monotone" dataKey="active" name="Active" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.15} />
                     <Area type="monotone" dataKey="resolved" name="Resolved" stroke="#22C55E" fill="#22C55E" fillOpacity={0.18} />
                   </AreaChart>
@@ -155,7 +155,7 @@ export function AnalyticsPage() {
 
             {/* Chart 3: Priority Distribution */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 3. Priority recommendation distribution
               </h2>
               <p className="text-xs text-slate-500 mb-4">Breakdown of AI/human-reviewed priority tiers</p>
@@ -185,7 +185,7 @@ export function AnalyticsPage() {
 
             {/* Chart 4: Resource Availability */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 4. Resource availability by category
               </h2>
               <p className="text-xs text-slate-500 mb-4">Quantity units across available, limited, and deployed statuses</p>
@@ -207,7 +207,7 @@ export function AnalyticsPage() {
 
             {/* Chart 5: Status Distribution */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 5. Incident status distribution
               </h2>
               <p className="text-xs text-slate-500 mb-4">Incidents distributed across all six workflow stages</p>
@@ -226,7 +226,7 @@ export function AnalyticsPage() {
 
             {/* Chart 6: Regional Distribution */}
             <div className="bg-white border border-slate-200 rounded-md p-5">
-              <h2 className="text-sm font-semibold text-[#101B2D] mb-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A] mb-1">
                 6. Regional incident distribution
               </h2>
               <p className="text-xs text-slate-500 mb-4">Total vs resolved incidents per demonstration sector</p>
@@ -238,7 +238,7 @@ export function AnalyticsPage() {
                     <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Bar dataKey="count" name="Total" fill="#101B2D" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="count" name="Total" fill="#0A0A0A" radius={[3, 3, 0, 0]} />
                     <Bar dataKey="resolved" name="Resolved" fill="#22C55E" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

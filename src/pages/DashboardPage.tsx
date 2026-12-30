@@ -205,7 +205,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('my-requests')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-[#86EFAC] hover:bg-emerald-200 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#D4D4D8] hover:bg-zinc-300 rounded-md transition-colors whitespace-nowrap"
               >
                 My Emergency Requests
               </button>
@@ -214,7 +214,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('responder-queue')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-[#86EFAC] hover:bg-emerald-200 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#D4D4D8] hover:bg-zinc-300 rounded-md transition-colors whitespace-nowrap"
               >
                 Active Incident Queue
               </button>
@@ -223,7 +223,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('ngo-dashboard')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-[#86EFAC] hover:bg-emerald-200 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#D4D4D8] hover:bg-zinc-300 rounded-md transition-colors whitespace-nowrap"
               >
                 NGO Coordination
               </button>
@@ -232,7 +232,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('admin')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100 transition-colors whitespace-nowrap"
               >
                 Pending Approvals ({pendingVerif})
               </button>
@@ -241,7 +241,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('ai-command')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100 transition-colors whitespace-nowrap"
               >
                 <BrainCircuit className="w-3.5 h-3.5" />
                 AI Command Centre
@@ -250,7 +250,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('map')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 rounded-md hover:bg-emerald-50 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 rounded-md hover:bg-zinc-100 transition-colors whitespace-nowrap"
             >
               <MapPin className="w-3.5 h-3.5" />
               Full Map
@@ -258,7 +258,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('report')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#15803D] rounded-md hover:bg-[#166534] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#27272A] transition-colors whitespace-nowrap"
             >
               <FileWarning className="w-3.5 h-3.5" />
               Report Emergency
@@ -289,19 +289,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               }}
               className={`text-left p-3.5 rounded-md border transition-colors ${
                 active
-                  ? 'bg-[#163B2B] text-white border-[#163B2B]'
-                  : 'bg-white text-[#1F2937] border-emerald-950/10 hover:border-[#15803D]'
+                  ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                  : 'bg-white text-[#18181B] border-zinc-950/10 hover:border-[#18181B]'
               }`}
             >
               <div className="flex items-center justify-between text-xs">
-                <span className={active ? 'text-[#86EFAC] font-medium' : 'text-slate-500'}>
+                <span className={active ? 'text-[#D4D4D8] font-medium' : 'text-slate-500'}>
                   {item.state}
                 </span>
-                <Globe2 className={`w-3.5 h-3.5 ${active ? 'text-[#86EFAC]' : 'text-[#15803D]'}`} />
+                <Globe2 className={`w-3.5 h-3.5 ${active ? 'text-[#D4D4D8]' : 'text-[#18181B]'}`} />
               </div>
               <p className="mt-1.5 text-xl font-bold font-mono tabular-nums">
                 {item.active}
-                <span className={`text-xs font-sans font-normal ml-1.5 ${active ? 'text-emerald-100/75' : 'text-slate-500'}`}>
+                <span className={`text-xs font-sans font-normal ml-1.5 ${active ? 'text-zinc-200/75' : 'text-slate-500'}`}>
                   active / {item.total} total
                 </span>
               </p>
@@ -311,10 +311,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-4">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-4">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#163B2B]">
-            <Filter className="w-3.5 h-3.5 text-[#15803D]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0A0A0A]">
+            <Filter className="w-3.5 h-3.5 text-[#18181B]" />
             National Intelligence Filters
             <span className="font-mono font-normal text-slate-500">
               ({filteredIncidents.length} of {incidents.length} incidents shown)
@@ -328,7 +328,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-medium text-[#15803D] hover:underline"
+              className="text-xs font-medium text-[#18181B] hover:underline"
             >
               Clear filters
             </button>
@@ -342,7 +342,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               setDistrictFilter('ALL');
             }}
             aria-label="Filter by state"
-            className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+            className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
           >
             <option value="ALL">All States</option>
             {ALL_STATES.map((st) => (
@@ -355,7 +355,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             value={districtFilter}
             onChange={(e) => setDistrictFilter(e.target.value)}
             aria-label="Filter by district"
-            className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+            className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
           >
             <option value="ALL">All Districts</option>
             {districtOptions.map((d) => (
@@ -368,7 +368,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             aria-label="Filter by category"
-            className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+            className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
           >
             <option value="ALL">All Categories</option>
             {ALL_EMERGENCY_CATEGORIES.map((c) => (
@@ -381,7 +381,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
             aria-label="Filter by priority"
-            className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+            className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
           >
             <option value="ALL">All Priorities</option>
             <option value="CRITICAL">Critical</option>
@@ -393,7 +393,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by status"
-            className="text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+            className="text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
           >
             <option value="ALL">All Statuses</option>
             {ALL_INCIDENT_STATUSES.map((st) => (
@@ -434,10 +434,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
       {/* Map Preview + AI Briefing */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md overflow-hidden flex flex-col">
-          <div className="px-5 py-3.5 border-b border-emerald-950/10 flex items-center justify-between">
+        <div className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md overflow-hidden flex flex-col">
+          <div className="px-5 py-3.5 border-b border-zinc-950/10 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#163B2B]">
+              <h2 className="text-sm font-semibold text-[#0A0A0A]">
                 Geospatial Distribution & Density Zones
               </h2>
               <p className="text-xs text-slate-500">Fictional demonstration coordinates across 4 states</p>
@@ -445,7 +445,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('digital-twin')}
-              className="text-xs font-semibold text-[#15803D] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[#18181B] hover:underline inline-flex items-center gap-1"
             >
               Simulate scenario
               <ArrowRight className="w-3 h-3" />
@@ -468,25 +468,25 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
         <div className="lg:col-span-5 flex flex-col gap-6">
           {isStaff && aiSummary ? (
-            <div className="bg-[#163B2B] text-white rounded-md p-5 flex-1 flex flex-col justify-between">
+            <div className="bg-[#0A0A0A] text-white rounded-md p-5 flex-1 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-[#86EFAC]">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#D4D4D8]">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
                     <BrainCircuit className="w-4 h-4" />
                     AI Situation Briefing
                   </span>
-                  <span className="font-mono text-[10px] text-emerald-100/75">
+                  <span className="font-mono text-[10px] text-zinc-200/75">
                     {aiSummary.mode === 'gemini_live' ? 'GEMINI LIVE' : 'GROUNDED LOCAL'}
                   </span>
                 </div>
-                <p className="text-sm text-emerald-50/90 mt-3 leading-relaxed">
+                <p className="text-sm text-zinc-100/90 mt-3 leading-relaxed">
                   {aiSummary.executiveSummary}
                 </p>
                 {aiSummary.recommendedActions.length > 0 && (
-                  <ul className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-emerald-100/80">
+                  <ul className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-zinc-200/80">
                     {aiSummary.recommendedActions.slice(0, 2).map((act, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 bg-[#86EFAC] rounded-sm mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 bg-[#D4D4D8] rounded-sm mt-1.5 shrink-0" />
                         <span>{act}</span>
                       </li>
                     ))}
@@ -496,15 +496,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('ai-command')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#86EFAC] hover:underline"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4D8] hover:underline"
               >
                 Ask AI Command Centre
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           ) : (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-5 flex-1">
-              <h2 className="text-sm font-semibold text-[#163B2B]">Category Breakdown</h2>
+            <div className="bg-white border border-zinc-950/10 rounded-md p-5 flex-1">
+              <h2 className="text-sm font-semibold text-[#0A0A0A]">Category Breakdown</h2>
               <p className="text-xs text-slate-500 mt-0.5">Filtered reports by need type</p>
               <div className="h-[190px] mt-3">
                 <ResponsiveContainer width="100%" height="100%">
@@ -512,7 +512,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
                     <YAxis type="category" dataKey="name" width={92} tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#15803D" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="count" fill="#18181B" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -521,13 +521,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
           {/* Category mini bar when staff */}
           {isStaff && (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-4">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xs font-semibold text-[#163B2B]">Filtered Category Distribution</h3>
+                <h3 className="text-xs font-semibold text-[#0A0A0A]">Filtered Category Distribution</h3>
                 <button
                   type="button"
                   onClick={() => onNavigate('predictive')}
-                  className="text-[11px] font-medium text-[#15803D] hover:underline"
+                  className="text-[11px] font-medium text-[#18181B] hover:underline"
                 >
                   Forecasts →
                 </button>
@@ -538,7 +538,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#15803D" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="count" fill="#18181B" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -549,10 +549,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-          <div className="px-5 py-4 border-b border-emerald-950/10 flex items-center justify-between gap-4">
+        <div className="lg:col-span-8 bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+          <div className="px-5 py-4 border-b border-zinc-950/10 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-[#163B2B]">
+              <h2 className="text-base font-semibold text-[#0A0A0A]">
                 {user.role === 'citizen'
                   ? 'My Emergency Requests'
                   : user.role === 'responder'
@@ -576,7 +576,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                         : 'coordination'
                 )
               }
-              className="text-xs font-semibold text-[#15803D] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+              className="text-xs font-semibold text-[#18181B] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
             >
               {user.role === 'citizen'
                 ? 'Track all requests'
@@ -592,7 +592,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           {loading ? (
             <div className="p-6 space-y-3">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-10 bg-emerald-50 rounded animate-pulse" />
+                <div key={n} className="h-10 bg-zinc-100 rounded animate-pulse" />
               ))}
             </div>
           ) : filteredIncidents.length === 0 ? (
@@ -604,7 +604,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#15803D] rounded-md"
+                    className="px-4 py-2 text-xs font-semibold text-white bg-[#18181B] rounded-md"
                   >
                     Reset Filters
                   </button>
@@ -615,7 +615,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-[11px] font-semibold text-slate-600">
+                  <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-[11px] font-semibold text-slate-600">
                     <th className="py-2.5 px-4">Incident</th>
                     <th className="py-2.5 px-4">Priority</th>
                     <th className="py-2.5 px-4">Verification</th>
@@ -627,7 +627,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   {(user.role === 'responder' && assignedToMe.length > 0 ? assignedToMe : filteredIncidents)
                     .slice(0, 8)
                     .map((inc) => (
-                      <tr key={inc.id} className="hover:bg-[#F1F8F2]/60 transition-colors">
+                      <tr key={inc.id} className="hover:bg-[#F4F4F5]/60 transition-colors">
                         <td className="py-3 px-4 min-w-[230px]">
                           <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-mono">
                             <span>{inc.id}</span>
@@ -643,7 +643,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               </span>
                             )}
                           </div>
-                          <p className="font-medium text-[#1F2937] text-sm mt-0.5 line-clamp-1">
+                          <p className="font-medium text-[#18181B] text-sm mt-0.5 line-clamp-1">
                             {inc.title}
                           </p>
                         </td>
@@ -669,7 +669,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                             <button
                               type="button"
                               onClick={() => handleQuickStatus(inc.id, 'Resolved')}
-                              className="text-xs font-semibold text-[#15803D] hover:underline"
+                              className="text-xs font-semibold text-[#18181B] hover:underline"
                             >
                               Resolve
                             </button>
@@ -681,7 +681,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                   incidentId: inc.id,
                                 })
                               }
-                              className="text-xs font-semibold text-[#15803D] hover:underline"
+                              className="text-xs font-semibold text-[#18181B] hover:underline"
                             >
                               Review
                             </button>
@@ -698,16 +698,16 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         {/* Right Column: Team Status + Duplicates + Alerts */}
         <div className="lg:col-span-4 space-y-6">
           {isStaff && tracking.length > 0 && (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#15803D]" />
+                <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-[#18181B]" />
                   Response Team Status
                 </h2>
                 <button
                   type="button"
                   onClick={() => onNavigate('missions')}
-                  className="text-[11px] font-semibold text-[#15803D] hover:underline"
+                  className="text-[11px] font-semibold text-[#18181B] hover:underline"
                 >
                   Mission Control
                 </button>
@@ -716,12 +716,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                 {tracking.slice(0, 4).map((t) => (
                   <div key={t.responderId} className="py-2.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#1F2937] truncate">{t.name}</p>
+                      <p className="text-xs font-semibold text-[#18181B] truncate">{t.name}</p>
                       <p className="text-[11px] text-slate-500 truncate">
                         {t.region} · {t.isSimulated ? 'Simulated' : 'Consent GPS'}
                       </p>
                     </div>
-                    <span className="text-[11px] font-medium text-[#166534] whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-[#27272A] whitespace-nowrap">
                       {t.status}
                     </span>
                   </div>
@@ -731,9 +731,9 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           )}
 
           {(user.role === 'admin' || user.role === 'responder') && pendingDupes > 0 && (
-            <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+            <div className="bg-white border border-zinc-950/10 rounded-md p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
                   <GitMerge className="w-4 h-4 text-[#F97316]" />
                   Duplicate Flags Open
                 </h2>
@@ -747,7 +747,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('coordination')}
-                className="mt-3 text-xs font-semibold text-[#15803D] hover:underline inline-flex items-center gap-1"
+                className="mt-3 text-xs font-semibold text-[#18181B] hover:underline inline-flex items-center gap-1"
               >
                 Review clusters & duplicates
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -755,8 +755,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             </div>
           )}
 
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2 pb-3 border-b border-slate-100">
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2 pb-3 border-b border-slate-100">
               <Bell className="w-4 h-4 text-[#EF4444]" />
               Active Demonstration Alerts
             </h2>
@@ -767,7 +767,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     ? 'bg-[#EF4444]'
                     : alert.severity === 'WARNING'
                       ? 'bg-[#F97316]'
-                      : 'bg-[#15803D]';
+                      : 'bg-[#18181B]';
                 return (
                   <div key={alert.id} className="py-3">
                     <div className="flex items-center gap-2 text-[11px] text-slate-500">
@@ -778,7 +778,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       <span aria-hidden="true">·</span>
                       <span>{formatRelativeTime(alert.issuedAt)}</span>
                     </div>
-                    <p className="text-sm font-medium text-[#1F2937] mt-1">{alert.title}</p>
+                    <p className="text-sm font-medium text-[#18181B] mt-1">{alert.title}</p>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed">{alert.message}</p>
                   </div>
                 );

@@ -199,7 +199,7 @@ export function ResourcesPage() {
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B]"
             >
               <Plus className="w-4 h-4" />
               Add Resource
@@ -214,7 +214,7 @@ export function ResourcesPage() {
       <div className="bg-white border border-slate-200 rounded-md p-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-[#101B2D] flex items-center gap-1.5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-[#3B82F6]" />
               Resource Matching Recommendation Engine
             </h2>
@@ -245,11 +245,11 @@ export function ResourcesPage() {
             {recommendations.slice(0, 3).map((rec) => (
               <div
                 key={rec.resource.id}
-                className="p-3.5 bg-[#F5F7FA] border border-slate-200 rounded-md flex flex-col justify-between gap-3"
+                className="p-3.5 bg-[#F4F4F5] border border-slate-200 rounded-md flex flex-col justify-between gap-3"
               >
                 <div className="text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#101B2D] truncate">{rec.resource.name}</span>
+                    <span className="font-semibold text-[#0A0A0A] truncate">{rec.resource.name}</span>
                     <span className="font-mono text-[#1D4ED8] shrink-0">{rec.matchScore}%</span>
                   </div>
                   <p className="text-slate-600 mt-1 leading-relaxed">{rec.reason}</p>
@@ -258,7 +258,7 @@ export function ResourcesPage() {
                   <button
                     type="button"
                     onClick={() => handleConfirmAssign(rec)}
-                    className="w-full py-1.5 px-3 text-xs font-semibold text-white bg-[#172B4D] rounded hover:bg-[#101B2D]"
+                    className="w-full py-1.5 px-3 text-xs font-semibold text-white bg-[#18181B] rounded hover:bg-[#0A0A0A]"
                   >
                     Confirm Allocation (1 unit)
                   </button>
@@ -320,7 +320,7 @@ export function ResourcesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F5F7FA] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                <tr className="bg-[#F4F4F5] border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                   <th className="py-2.5 px-4">Resource</th>
                   <th className="py-2.5 px-4">Category</th>
                   <th className="py-2.5 px-4 text-right">Available Qty</th>
@@ -333,13 +333,13 @@ export function ResourcesPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#F5F7FA]/80">
+                  <tr key={r.id} className="hover:bg-[#F4F4F5]/80">
                     <td className="py-3 px-4 min-w-[200px]">
-                      <p className="font-semibold text-[#101B2D] text-sm">{r.name}</p>
+                      <p className="font-semibold text-[#0A0A0A] text-sm">{r.name}</p>
                       <p className="text-[11px] font-mono text-slate-500">{r.id}</p>
                     </td>
                     <td className="py-3 px-4 text-slate-700 whitespace-nowrap">{r.category}</td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums font-medium text-[#101B2D] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums font-medium text-[#0A0A0A] whitespace-nowrap">
                       {r.quantity} <span className="font-sans font-normal text-slate-500">{r.unit}</span>
                     </td>
                     <td className="py-3 px-4 text-slate-600 max-w-[180px] truncate">{r.locationText}</td>
@@ -354,7 +354,7 @@ export function ResourcesPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(r)}
-                            className="p-1 text-slate-500 hover:text-[#101B2D]"
+                            className="p-1 text-slate-500 hover:text-[#0A0A0A]"
                             aria-label={`Edit ${r.name}`}
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -514,13 +514,13 @@ export function ResourcesPage() {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#101B2D]"
+              className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-[#0A0A0A]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D]"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B]"
             >
               {editing ? 'Save Changes' : 'Register Resource'}
             </button>

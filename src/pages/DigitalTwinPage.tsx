@@ -145,14 +145,14 @@ export function DigitalTwinPage() {
       </div>
 
       {/* Controls */}
-      <div className="bg-white border border-emerald-950/10 rounded-md p-5">
+      <div className="bg-white border border-zinc-950/10 rounded-md p-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           <label className="text-xs font-medium text-slate-600 lg:col-span-2">
             Geographical Region
             <select
               value={params.regionKey}
               onChange={(e) => setParams((p) => ({ ...p, regionKey: e.target.value }))}
-              className="mt-1 w-full text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+              className="mt-1 w-full text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
             >
               {regions.map((r) => (
                 <option key={r.key} value={r.key}>
@@ -172,7 +172,7 @@ export function DigitalTwinPage() {
                   disasterType: e.target.value as SimulationParams['disasterType'],
                 }))
               }
-              className="mt-1 w-full text-xs bg-[#F1F8F2] border border-emerald-950/15 rounded-md px-3 py-2 text-[#1F2937]"
+              className="mt-1 w-full text-xs bg-[#F4F4F5] border border-zinc-950/15 rounded-md px-3 py-2 text-[#18181B]"
             >
               <option value="Flood">Flood</option>
               <option value="Cyclone">Cyclone</option>
@@ -182,19 +182,19 @@ export function DigitalTwinPage() {
           </label>
 
           <label className="text-xs font-medium text-slate-600">
-            Severity (1–5): <span className="font-mono text-[#15803D]">{params.severityLevel}</span>
+            Severity (1–5): <span className="font-mono text-[#18181B]">{params.severityLevel}</span>
             <input
               type="range"
               min={1}
               max={5}
               value={params.severityLevel}
               onChange={(e) => setParams((p) => ({ ...p, severityLevel: Number(e.target.value) }))}
-              className="mt-2 w-full accent-[#15803D]"
+              className="mt-2 w-full accent-[#18181B]"
             />
           </label>
 
           <label className="text-xs font-medium text-slate-600">
-            Exposure (k): <span className="font-mono text-[#15803D]">{params.populationExposure}k</span>
+            Exposure (k): <span className="font-mono text-[#18181B]">{params.populationExposure}k</span>
             <input
               type="range"
               min={10}
@@ -204,19 +204,19 @@ export function DigitalTwinPage() {
               onChange={(e) =>
                 setParams((p) => ({ ...p, populationExposure: Number(e.target.value) }))
               }
-              className="mt-2 w-full accent-[#15803D]"
+              className="mt-2 w-full accent-[#18181B]"
             />
           </label>
 
           <label className="text-xs font-medium text-slate-600">
-            Seed Incidents: <span className="font-mono text-[#15803D]">{params.incidentCount}</span>
+            Seed Incidents: <span className="font-mono text-[#18181B]">{params.incidentCount}</span>
             <input
               type="range"
               min={3}
               max={10}
               value={params.incidentCount}
               onChange={(e) => setParams((p) => ({ ...p, incidentCount: Number(e.target.value) }))}
-              className="mt-2 w-full accent-[#15803D]"
+              className="mt-2 w-full accent-[#18181B]"
             />
           </label>
         </div>
@@ -226,7 +226,7 @@ export function DigitalTwinPage() {
             type="button"
             onClick={handleStart}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-md disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#18181B] hover:bg-[#27272A] rounded-md disabled:opacity-60"
           >
             <Play className="w-3.5 h-3.5" />
             {simulation ? 'Restart Scenario' : 'Start Simulation'}
@@ -235,7 +235,7 @@ export function DigitalTwinPage() {
             type="button"
             onClick={handleStep}
             disabled={busy || !simulation || simulation.status === 'completed'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-[#86EFAC] hover:bg-emerald-200 rounded-md disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-[#D4D4D8] hover:bg-zinc-300 rounded-md disabled:opacity-50"
           >
             <FastForward className="w-3.5 h-3.5" />
             Step Forward
@@ -244,7 +244,7 @@ export function DigitalTwinPage() {
             type="button"
             onClick={handleTogglePause}
             disabled={busy || !simulation || simulation.status === 'completed'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#163B2B] bg-white border border-emerald-950/20 hover:bg-emerald-50 rounded-md disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0A0A0A] bg-white border border-zinc-950/20 hover:bg-zinc-100 rounded-md disabled:opacity-50"
           >
             {simulation?.status === 'paused' ? (
               <>
@@ -297,9 +297,9 @@ export function DigitalTwinPage() {
 
       {/* Map + Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-emerald-950/10 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#163B2B]">
+        <div className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-zinc-950/10 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">
               Simulated Hazard Zones & Synthetic Markers
             </h2>
             <span className="text-[11px] font-mono text-slate-500">
@@ -320,9 +320,9 @@ export function DigitalTwinPage() {
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#15803D]" />
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#18181B]" />
               Scenario Progression Trend
             </h2>
             <div className="h-[160px] mt-3">
@@ -335,8 +335,8 @@ export function DigitalTwinPage() {
                     type="monotone"
                     dataKey="cumulativeIncidents"
                     name="Simulated Incidents"
-                    stroke="#15803D"
-                    fill="#86EFAC"
+                    stroke="#18181B"
+                    fill="#D4D4D8"
                     fillOpacity={0.45}
                   />
                 </AreaChart>
@@ -344,8 +344,8 @@ export function DigitalTwinPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B]">Estimated Resource Demand</h2>
+          <div className="bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A]">Estimated Resource Demand</h2>
             <div className="h-[160px] mt-3">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
@@ -358,7 +358,7 @@ export function DigitalTwinPage() {
                   <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
-                  <Bar dataKey="units" fill="#163B2B" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="units" fill="#0A0A0A" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -369,16 +369,16 @@ export function DigitalTwinPage() {
       {/* Infrastructure Impact & Synthetic Incident List */}
       {simulation && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B] flex items-center gap-2 mb-3">
-              <Building2 className="w-4 h-4 text-[#15803D]" />
+          <div className="lg:col-span-5 bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] flex items-center gap-2 mb-3">
+              <Building2 className="w-4 h-4 text-[#18181B]" />
               Estimated Infrastructure Impacts
             </h2>
             <div className="divide-y divide-slate-100">
               {simulation.infrastructureImpacts.map((inf) => (
                 <div key={inf.name} className="py-2.5 flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-[#1F2937]">{inf.name}</p>
+                    <p className="text-xs font-semibold text-[#18181B]">{inf.name}</p>
                     <p className="text-[11px] text-slate-500">
                       {inf.type} · {inf.note}
                     </p>
@@ -389,7 +389,7 @@ export function DigitalTwinPage() {
                         ? 'text-[#B91C1C]'
                         : inf.estimatedStatus === 'At Risk'
                           ? 'text-[#C2410C]'
-                          : 'text-[#15803D]'
+                          : 'text-[#18181B]'
                     }`}
                   >
                     {inf.estimatedStatus}
@@ -399,14 +399,14 @@ export function DigitalTwinPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-md p-5">
-            <h2 className="text-sm font-semibold text-[#163B2B] mb-3">
+          <div className="lg:col-span-7 bg-white border border-zinc-950/10 rounded-md p-5">
+            <h2 className="text-sm font-semibold text-[#0A0A0A] mb-3">
               Generated Synthetic Incident Reports ({simIncidents.length})
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="bg-[#F1F8F2] border-b border-emerald-950/10 text-slate-600">
+                  <tr className="bg-[#F4F4F5] border-b border-zinc-950/10 text-slate-600">
                     <th className="py-2 px-3">ID</th>
                     <th className="py-2 px-3">Synthetic Report</th>
                     <th className="py-2 px-3">Category</th>
@@ -417,7 +417,7 @@ export function DigitalTwinPage() {
                   {simIncidents.map((inc) => (
                     <tr key={inc.id}>
                       <td className="py-2.5 px-3 font-mono text-slate-500">{inc.id}</td>
-                      <td className="py-2.5 px-3 font-medium text-[#1F2937]">{inc.title}</td>
+                      <td className="py-2.5 px-3 font-medium text-[#18181B]">{inc.title}</td>
                       <td className="py-2.5 px-3 text-slate-600">{inc.category}</td>
                       <td className="py-2.5 px-3">
                         <PriorityLabel priority={inc.priorityRecommendation} />

@@ -84,12 +84,12 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] flex flex-col">
+    <div className="min-h-screen bg-[#F4F4F5] flex flex-col">
       <div className="bg-white border-b border-slate-200 px-6 h-16 flex items-center justify-between">
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#101B2D] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0A0A0A] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           ReliefNet AI
@@ -108,7 +108,7 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
                 setError(null);
               }}
               className={`flex-1 py-2 text-xs font-semibold rounded transition-colors ${
-                mode === 'login' ? 'bg-white text-[#101B2D] shadow-sm' : 'text-slate-600 hover:text-[#101B2D]'
+                mode === 'login' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
               }`}
             >
               Sign In
@@ -120,14 +120,14 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
                 setError(null);
               }}
               className={`flex-1 py-2 text-xs font-semibold rounded transition-colors ${
-                mode === 'register' ? 'bg-white text-[#101B2D] shadow-sm' : 'text-slate-600 hover:text-[#101B2D]'
+                mode === 'register' ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-slate-600 hover:text-[#0A0A0A]'
               }`}
             >
               Create Account
             </button>
           </div>
 
-          <h1 className="text-xl font-bold text-[#101B2D]">
+          <h1 className="text-xl font-bold text-[#0A0A0A]">
             {mode === 'login' ? 'Access the Operations Platform' : 'Register for ReliefNet AI'}
           </h1>
           <p className="text-[13px] text-slate-600 mt-1">
@@ -240,7 +240,7 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D] disabled:opacity-60 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B] disabled:opacity-60 transition-colors"
             >
               {mode === 'login' ? <KeyRound className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
               {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
@@ -252,7 +252,7 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-md p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
             <div>
-              <h2 className="text-base font-semibold text-[#101B2D]">Hackathon Demonstration Accounts</h2>
+              <h2 className="text-base font-semibold text-[#0A0A0A]">Hackathon Demonstration Accounts</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Pre-configured sample profiles for all four roles.
               </p>
@@ -264,14 +264,14 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
             {demoAccounts.map((acct) => (
               <div
                 key={acct.email}
-                className="border border-slate-200 rounded-md p-4 flex flex-col justify-between bg-[#F5F7FA]/60"
+                className="border border-slate-200 rounded-md p-4 flex flex-col justify-between bg-[#F4F4F5]/60"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#172B4D]">{acct.label}</span>
+                    <span className="text-xs font-semibold text-[#18181B]">{acct.label}</span>
                     <span className="text-[11px] font-mono text-slate-500">{acct.role}</span>
                   </div>
-                  <p className="text-sm font-semibold text-[#101B2D] mt-1.5">{acct.name}</p>
+                  <p className="text-sm font-semibold text-[#0A0A0A] mt-1.5">{acct.name}</p>
                   <p className="text-xs text-slate-500 mt-0.5">{acct.organization}</p>
                   <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">{acct.description}</p>
                   <p className="text-[11px] font-mono text-slate-500 mt-3 truncate">{acct.email}</p>
@@ -280,7 +280,7 @@ export function AuthPage({ initialMode = 'login', onSuccess, onBackHome }: AuthP
                   type="button"
                   disabled={loading}
                   onClick={() => handleDemoQuickSignIn(acct)}
-                  className="mt-4 w-full py-2 px-3 text-xs font-semibold text-white bg-[#172B4D] rounded-md hover:bg-[#101B2D] disabled:opacity-60 transition-colors"
+                  className="mt-4 w-full py-2 px-3 text-xs font-semibold text-white bg-[#18181B] rounded-md hover:bg-[#0A0A0A] disabled:opacity-60 transition-colors"
                 >
                   Enter as {acct.label}
                 </button>

@@ -204,7 +204,7 @@ export function LiveMapPage({ onNavigate }: LiveMapPageProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" /> Shelter
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-[#101B2D]" /> Relief Centre / Command
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#0A0A0A]" /> Relief Centre / Command
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rotate-45 bg-[#22C55E]" /> Available Resource
@@ -219,14 +219,14 @@ export function LiveMapPage({ onNavigate }: LiveMapPageProps) {
                 <p className="text-[11px] font-mono text-slate-500">
                   {selectedIncident?.id || selectedResource?.id || selectedCenter?.id}
                 </p>
-                <h2 className="text-sm font-semibold text-[#101B2D] mt-0.5">
+                <h2 className="text-sm font-semibold text-[#0A0A0A] mt-0.5">
                   {selectedIncident?.title || selectedResource?.name || selectedCenter?.name}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={clearSelection}
-                className="p-1 text-slate-400 hover:text-[#101B2D]"
+                className="p-1 text-slate-400 hover:text-[#0A0A0A]"
                 aria-label="Close details panel"
               >
                 <X className="w-4 h-4" />
@@ -255,7 +255,7 @@ export function LiveMapPage({ onNavigate }: LiveMapPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('ai-analysis', { incidentId: selectedIncident.id })}
-                    className="px-3 py-1.5 text-xs font-semibold text-[#101B2D] bg-white border border-slate-300 rounded-md hover:bg-slate-50"
+                    className="px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] bg-white border border-slate-300 rounded-md hover:bg-slate-50"
                   >
                     Inspect AI Analysis
                   </button>
@@ -263,7 +263,7 @@ export function LiveMapPage({ onNavigate }: LiveMapPageProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate('coordination', { incidentId: selectedIncident.id })}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D]"
+                      className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B]"
                     >
                       Coordinate Response
                     </button>
@@ -283,7 +283,7 @@ export function LiveMapPage({ onNavigate }: LiveMapPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('resources')}
-                  className="mt-2 px-3 py-1.5 text-xs font-semibold text-white bg-[#172B4D] rounded-md"
+                  className="mt-2 px-3 py-1.5 text-xs font-semibold text-white bg-[#18181B] rounded-md"
                 >
                   Open Resource Manager
                 </button>

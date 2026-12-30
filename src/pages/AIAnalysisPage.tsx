@@ -134,7 +134,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Input Console */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-md p-6 space-y-4">
-          <h2 className="text-sm font-semibold text-[#101B2D]">Emergency Text Input</h2>
+          <h2 className="text-sm font-semibold text-[#0A0A0A]">Emergency Text Input</h2>
 
           {incidents.length > 0 && (
             <div>
@@ -168,7 +168,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
                     setText(ex.text);
                     setLanguage(ex.lang);
                   }}
-                  className="px-2.5 py-1 text-xs font-medium bg-[#F5F7FA] border border-slate-200 rounded hover:border-[#3B82F6] text-slate-700 transition-colors"
+                  className="px-2.5 py-1 text-xs font-medium bg-[#F4F4F5] border border-slate-200 rounded hover:border-[#3B82F6] text-slate-700 transition-colors"
                 >
                   {ex.label}
                 </button>
@@ -215,7 +215,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#101B2D] rounded-md hover:bg-[#172B4D] disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0A0A0A] rounded-md hover:bg-[#18181B] disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4" />
               {loading ? 'Analysing report...' : 'Run Classification & Priority Engine'}
@@ -227,7 +227,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-md p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
             <div>
-              <h2 className="text-sm font-semibold text-[#101B2D]">Structured AI Recommendation</h2>
+              <h2 className="text-sm font-semibold text-[#0A0A0A]">Structured AI Recommendation</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Requires authorised human verification before resource assignment.
               </p>
@@ -255,7 +255,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-4 border-b border-slate-100">
                 <div>
                   <p className="text-xs text-slate-500">Category</p>
-                  <p className="text-sm font-semibold text-[#101B2D] mt-0.5">{analysis.category}</p>
+                  <p className="text-sm font-semibold text-[#0A0A0A] mt-0.5">{analysis.category}</p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500">Priority Rec.</p>
@@ -271,7 +271,7 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
                 </div>
                 <div>
                   <p className="text-xs text-slate-500">Confidence</p>
-                  <p className="text-sm font-mono font-semibold text-[#101B2D] mt-0.5 tabular-nums">
+                  <p className="text-sm font-mono font-semibold text-[#0A0A0A] mt-0.5 tabular-nums">
                     {Math.round(analysis.confidence * 100)}%
                   </p>
                 </div>
@@ -315,14 +315,14 @@ export function AIAnalysisPage({ initialIncidentId }: AIAnalysisPageProps) {
               </div>
 
               {analysis.uncertainty_note && (
-                <p className="text-xs text-slate-600 bg-[#F5F7FA] border border-slate-200 rounded-md p-3">
+                <p className="text-xs text-slate-600 bg-[#F4F4F5] border border-slate-200 rounded-md p-3">
                   <strong>Uncertainty note:</strong> {analysis.uncertainty_note}
                 </p>
               )}
 
               <div>
                 <p className="text-xs font-semibold text-slate-700 mb-1.5">Structured JSON Output</p>
-                <pre className="bg-[#101B2D] text-slate-100 text-xs font-mono p-4 rounded-md overflow-x-auto leading-relaxed">
+                <pre className="bg-[#0A0A0A] text-slate-100 text-xs font-mono p-4 rounded-md overflow-x-auto leading-relaxed">
                   {jsonPreview}
                 </pre>
               </div>

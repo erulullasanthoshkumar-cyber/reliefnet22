@@ -6,20 +6,20 @@
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Emerald Green + Sage Green + White Command Theme */
-  --color-emerald-primary: #15803d;
-  --color-emerald-secondary: #166534;
-  --color-emerald-sidebar: #163b2b;
-  --color-emerald-accent: #86efac;
-  --color-sage-canvas: #f1f8f2;
-  --color-ink: #1f2937;
+  /* Black + Neutral Monochrome Command Theme */
+  --color-emerald-primary: #18181b;
+  --color-emerald-secondary: #27272a;
+  --color-emerald-sidebar: #0a0a0a;
+  --color-emerald-accent: #d4d4d8;
+  --color-sage-canvas: #f4f4f5;
+  --color-ink: #18181b;
 
-  /* Mapped neutral-dark tokens so legacy references render in harmonious forest-emerald */
-  --color-navy-950: #0f291e;
-  --color-navy-900: #163b2b;
-  --color-navy-800: #166534;
-  --color-navy-700: #15803d;
-  --color-navy-600: #22c55e;
+  /* Mapped neutral-dark tokens */
+  --color-navy-950: #000000;
+  --color-navy-900: #0a0a0a;
+  --color-navy-800: #18181b;
+  --color-navy-700: #27272a;
+  --color-navy-600: #3f3f46;
 
   /* Emergency priority semantics (always paired with explicit text labels) */
   --color-emergency: #ef4444;
@@ -27,14 +27,14 @@
   --color-medium: #eab308;
   --color-success: #15803d;
   --color-info: #0284c7;
-  --color-canvas: #f1f8f2;
+  --color-canvas: #f4f4f5;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f1f8f2;
-    color: #1f2937;
+    background-color: #f4f4f5;
+    color: #18181b;
     scroll-behavior: smooth;
   }
 
@@ -47,16 +47,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Leaflet styling matching Emerald + Sage theme */
+/* Custom Leaflet styling matching Black command theme */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #e6f0e8;
+  background: #e4e4e7;
 }
 
 .leaflet-popup-content-wrapper {
   border-radius: 6px;
-  box-shadow: 0 8px 24px -6px rgba(22, 59, 43, 0.22);
-  border: 1px solid #d1e3d6;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.25);
+  border: 1px solid #d4d4d8;
   padding: 0;
 }
 
@@ -65,10 +65,10 @@
 }
 
 .leaflet-control-zoom a {
-  color: #163b2b !important;
-  border-color: #d1e3d6 !important;
+  color: #0a0a0a !important;
+  border-color: #d4d4d8 !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background-color: #f1f8f2 !important;
+  background-color: #f4f4f5 !important;
 }
