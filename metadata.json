@@ -1,0 +1,10 @@
+{
+  "name": "ReliefNet AI22",
+  "description": "AI-powered disaster response and intelligent resource coordination platform connecting citizens, responders, NGOs, and authorities.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
